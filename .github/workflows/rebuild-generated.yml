@@ -7,6 +7,8 @@ on:
       - 'scripts/**'
       - '!scripts/data/forecast-archive/**'
       - '!scripts/data/history/player_history_product.json'
+      - 'nets.*'
+      - 'nets/**'
       - 'app.js'
       - 'workspace.js'
       - 'history-lab.js'
