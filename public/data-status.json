@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "publicationId": "2025-26-20261129105822-0c10666abb92",
+  "publicationId": "2025-26-20261129172542-4730026be7a0",
   "season": "2025-26",
-  "publishedAt": "2026-11-29T10:58:22-05:00",
-  "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-  "dataSha256": "0c10666abb92abb60eb103eaa30035b365fa1d10e3a8d754f5b027c8ce664fa2",
+  "publishedAt": "2026-11-29T17:25:42-05:00",
+  "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+  "dataSha256": "4730026be7a0b06092bdd1ae6de1ccbf5d286bd9ee498c287c05ffb284d0dea2",
   "previousSuccessfulPublication": {
-    "publicationId": "2025-26-20261129000621-7dd0dd2b0745",
-    "publishedAt": "2026-11-29T00:06:21-05:00",
-    "dataSha256": "7dd0dd2b074562697bd07e5cea36c05eb0d659983a1b12eb3028d5a159201d02"
+    "publicationId": "2025-26-20261129105822-0c10666abb92",
+    "publishedAt": "2026-11-29T10:58:22-05:00",
+    "dataSha256": "0c10666abb92abb60eb103eaa30035b365fa1d10e3a8d754f5b027c8ce664fa2"
   },
   "sourceDomains": {
     "officialStats": {
@@ -274,8 +274,8 @@
   },
   "modelProvenance": {
     "schemaVersion": 1,
-    "buildCommit": "2f12393",
-    "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+    "buildCommit": "73efbd5",
+    "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
     "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
     "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
     "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -300,7 +300,7 @@
         "label": "Performance grades and custom metrics",
         "modelVersion": "3.4",
         "semanticVersion": "3.4",
-        "codeVersionSha256": "a2d9659db804cb574a6c86ab713b77608da5137a9c269cdea8fe37dd73801a22",
+        "codeVersionSha256": "09f1f0c98856c35662e13e43075e2ea1067ab02567ec95674327b49d91003907",
         "codeFiles": [
           {
             "path": "app.js",
@@ -316,7 +316,7 @@
           },
           {
             "path": "scripts/build-v3.mjs",
-            "sha256": "fd48693990c1909e68fcedbd53ebf415f2e8511a25e9d3a558e3abfb3f43ae24"
+            "sha256": "6233a2290a99546c5f2fb0b5b45b8ff509f70ef61abdfda471abaad18a45391b"
           },
           {
             "path": "scripts/fetch-official.mjs",
@@ -348,7 +348,7 @@
           },
           {
             "path": "scripts/lib/current-season-grades.mjs",
-            "sha256": "70e94870a913660eb5ba1564feb1eb6058c30936066ba6a61d2b45583060d1a9"
+            "sha256": "89a4a6c75f22b3aa7579abad23a691d1d4caa1c54a265ac563f7b8d3ffbf30f1"
           },
           {
             "path": "scripts/lib/current-specialists.mjs",
@@ -388,7 +388,7 @@
           },
           {
             "path": "scripts/lib/grades.mjs",
-            "sha256": "b199e23ae49ea25a74049f53c9fdce2273b9d0163a9d6effabe5ce0df197b77a"
+            "sha256": "4b1a2845fc3a2bed7884084c8ad38e36d796a3949bceef81bfe08e53cd1da29c"
           },
           {
             "path": "scripts/lib/history.mjs",
@@ -408,7 +408,7 @@
           },
           {
             "path": "scripts/lib/metrics.mjs",
-            "sha256": "97211fe43e417cb72c663c4c8962cc63d89251f7be5e822fe08753c089b481f6"
+            "sha256": "2c5ab0647c04e9d30bb6b0559d72204599cdb4bd616da7041ace7139b9d1aef0"
           },
           {
             "path": "scripts/lib/official-table.mjs",
@@ -440,7 +440,7 @@
           },
           {
             "path": "scripts/lib/sources.mjs",
-            "sha256": "cde70c9a13cfe11cdcb894d659c74f7d052042d62b9d177c61ce7a6584196070"
+            "sha256": "2cf50497fd59fa5879ed5de48473e5ca979d89fb9955b892006e4f43903b021d"
           },
           {
             "path": "scripts/lib/splits.mjs",
@@ -482,8 +482,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -588,8 +588,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -620,11 +620,11 @@
         "label": "TULIP role evidence",
         "modelVersion": "TULIP Evidence v0.1",
         "semanticVersion": "TULIP Evidence v0.1",
-        "codeVersionSha256": "c7e2ccdb3bd08eaedaf25e01db85da16b43c0c6739cf6a72d0e9b4e9da56eeae",
+        "codeVersionSha256": "3a27c0e22da85303c9a6e61288d48f5c52213416482b5e5c42aa24e1cb3e823a",
         "codeFiles": [
           {
             "path": "scripts/build-v3.mjs",
-            "sha256": "fd48693990c1909e68fcedbd53ebf415f2e8511a25e9d3a558e3abfb3f43ae24"
+            "sha256": "6233a2290a99546c5f2fb0b5b45b8ff509f70ef61abdfda471abaad18a45391b"
           },
           {
             "path": "scripts/lib/analysis.mjs",
@@ -648,7 +648,7 @@
           },
           {
             "path": "scripts/lib/grades.mjs",
-            "sha256": "b199e23ae49ea25a74049f53c9fdce2273b9d0163a9d6effabe5ce0df197b77a"
+            "sha256": "4b1a2845fc3a2bed7884084c8ad38e36d796a3949bceef81bfe08e53cd1da29c"
           },
           {
             "path": "scripts/lib/history.mjs",
@@ -668,7 +668,7 @@
           },
           {
             "path": "scripts/lib/metrics.mjs",
-            "sha256": "97211fe43e417cb72c663c4c8962cc63d89251f7be5e822fe08753c089b481f6"
+            "sha256": "2c5ab0647c04e9d30bb6b0559d72204599cdb4bd616da7041ace7139b9d1aef0"
           },
           {
             "path": "scripts/lib/official-table.mjs",
@@ -680,7 +680,7 @@
           },
           {
             "path": "scripts/lib/sources.mjs",
-            "sha256": "cde70c9a13cfe11cdcb894d659c74f7d052042d62b9d177c61ce7a6584196070"
+            "sha256": "2cf50497fd59fa5879ed5de48473e5ca979d89fb9955b892006e4f43903b021d"
           },
           {
             "path": "scripts/lib/splits.mjs",
@@ -714,8 +714,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -728,7 +728,7 @@
         "label": "TULIP historical value and next-game rotation recommendations",
         "modelVersion": "tulip-beta-support-v2+rotation-tulip-v2+gleague-rotation-v1",
         "semanticVersion": "tulip-beta-support-v2+rotation-tulip-v2+gleague-rotation-v1",
-        "codeVersionSha256": "ee149a30772029fb67449a8a72b549f5bf313d76fdd02eb1386e2768ae5e50ab",
+        "codeVersionSha256": "34511efb718e0f7bc696a438064ee30fb730c7e489a58b01c1c5858688133225",
         "codeFiles": [
           {
             "path": "scripts/build-projections.mjs",
@@ -744,7 +744,7 @@
           },
           {
             "path": "scripts/build-v3.mjs",
-            "sha256": "fd48693990c1909e68fcedbd53ebf415f2e8511a25e9d3a558e3abfb3f43ae24"
+            "sha256": "6233a2290a99546c5f2fb0b5b45b8ff509f70ef61abdfda471abaad18a45391b"
           },
           {
             "path": "scripts/lib/analysis.mjs",
@@ -788,7 +788,7 @@
           },
           {
             "path": "scripts/lib/grades.mjs",
-            "sha256": "b199e23ae49ea25a74049f53c9fdce2273b9d0163a9d6effabe5ce0df197b77a"
+            "sha256": "4b1a2845fc3a2bed7884084c8ad38e36d796a3949bceef81bfe08e53cd1da29c"
           },
           {
             "path": "scripts/lib/history.mjs",
@@ -808,7 +808,7 @@
           },
           {
             "path": "scripts/lib/metrics.mjs",
-            "sha256": "97211fe43e417cb72c663c4c8962cc63d89251f7be5e822fe08753c089b481f6"
+            "sha256": "2c5ab0647c04e9d30bb6b0559d72204599cdb4bd616da7041ace7139b9d1aef0"
           },
           {
             "path": "scripts/lib/official-table.mjs",
@@ -844,7 +844,7 @@
           },
           {
             "path": "scripts/lib/sources.mjs",
-            "sha256": "cde70c9a13cfe11cdcb894d659c74f7d052042d62b9d177c61ce7a6584196070"
+            "sha256": "2cf50497fd59fa5879ed5de48473e5ca979d89fb9955b892006e4f43903b021d"
           },
           {
             "path": "scripts/lib/splits.mjs",
@@ -878,8 +878,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -910,11 +910,11 @@
         "label": "Projected Role MPG",
         "modelVersion": "TULIP_CAPACITY_V1",
         "semanticVersion": "TULIP_CAPACITY_V1",
-        "codeVersionSha256": "c7e2ccdb3bd08eaedaf25e01db85da16b43c0c6739cf6a72d0e9b4e9da56eeae",
+        "codeVersionSha256": "3a27c0e22da85303c9a6e61288d48f5c52213416482b5e5c42aa24e1cb3e823a",
         "codeFiles": [
           {
             "path": "scripts/build-v3.mjs",
-            "sha256": "fd48693990c1909e68fcedbd53ebf415f2e8511a25e9d3a558e3abfb3f43ae24"
+            "sha256": "6233a2290a99546c5f2fb0b5b45b8ff509f70ef61abdfda471abaad18a45391b"
           },
           {
             "path": "scripts/lib/analysis.mjs",
@@ -938,7 +938,7 @@
           },
           {
             "path": "scripts/lib/grades.mjs",
-            "sha256": "b199e23ae49ea25a74049f53c9fdce2273b9d0163a9d6effabe5ce0df197b77a"
+            "sha256": "4b1a2845fc3a2bed7884084c8ad38e36d796a3949bceef81bfe08e53cd1da29c"
           },
           {
             "path": "scripts/lib/history.mjs",
@@ -958,7 +958,7 @@
           },
           {
             "path": "scripts/lib/metrics.mjs",
-            "sha256": "97211fe43e417cb72c663c4c8962cc63d89251f7be5e822fe08753c089b481f6"
+            "sha256": "2c5ab0647c04e9d30bb6b0559d72204599cdb4bd616da7041ace7139b9d1aef0"
           },
           {
             "path": "scripts/lib/official-table.mjs",
@@ -970,7 +970,7 @@
           },
           {
             "path": "scripts/lib/sources.mjs",
-            "sha256": "cde70c9a13cfe11cdcb894d659c74f7d052042d62b9d177c61ce7a6584196070"
+            "sha256": "2cf50497fd59fa5879ed5de48473e5ca979d89fb9955b892006e4f43903b021d"
           },
           {
             "path": "scripts/lib/splits.mjs",
@@ -1004,8 +1004,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -1039,8 +1039,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -1053,9 +1053,9 @@
       },
       "teamFit": {
         "label": "Skill profiles, similarity, archetypes and Team Fit",
-        "modelVersion": "code-sha256:051d3418ff72f7ac00cfc65c14eec309392165cdc4daa88e74f9a76ad426434f",
+        "modelVersion": "code-sha256:1b5747b8708b89e63b9c3d2e676f33e9b264597bab448ac1be1b983f14f369dc",
         "semanticVersion": null,
-        "codeVersionSha256": "051d3418ff72f7ac00cfc65c14eec309392165cdc4daa88e74f9a76ad426434f",
+        "codeVersionSha256": "1b5747b8708b89e63b9c3d2e676f33e9b264597bab448ac1be1b983f14f369dc",
         "codeFiles": [
           {
             "path": "app.js",
@@ -1063,7 +1063,7 @@
           },
           {
             "path": "scripts/build-v3.mjs",
-            "sha256": "fd48693990c1909e68fcedbd53ebf415f2e8511a25e9d3a558e3abfb3f43ae24"
+            "sha256": "6233a2290a99546c5f2fb0b5b45b8ff509f70ef61abdfda471abaad18a45391b"
           },
           {
             "path": "scripts/lib/analysis.mjs",
@@ -1087,7 +1087,7 @@
           },
           {
             "path": "scripts/lib/grades.mjs",
-            "sha256": "b199e23ae49ea25a74049f53c9fdce2273b9d0163a9d6effabe5ce0df197b77a"
+            "sha256": "4b1a2845fc3a2bed7884084c8ad38e36d796a3949bceef81bfe08e53cd1da29c"
           },
           {
             "path": "scripts/lib/history.mjs",
@@ -1107,7 +1107,7 @@
           },
           {
             "path": "scripts/lib/metrics.mjs",
-            "sha256": "97211fe43e417cb72c663c4c8962cc63d89251f7be5e822fe08753c089b481f6"
+            "sha256": "2c5ab0647c04e9d30bb6b0559d72204599cdb4bd616da7041ace7139b9d1aef0"
           },
           {
             "path": "scripts/lib/official-table.mjs",
@@ -1119,7 +1119,7 @@
           },
           {
             "path": "scripts/lib/sources.mjs",
-            "sha256": "cde70c9a13cfe11cdcb894d659c74f7d052042d62b9d177c61ce7a6584196070"
+            "sha256": "2cf50497fd59fa5879ed5de48473e5ca979d89fb9955b892006e4f43903b021d"
           },
           {
             "path": "scripts/lib/splits.mjs",
@@ -1157,8 +1157,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -1193,8 +1193,8 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-11-29T10:58:22-05:00",
-          "sourceManifestSha256": "03095d8e2bb659fd0b1632e634db0b21ed60153953407ae6dad10a4360470664",
+          "buildGeneratedAt": "2026-11-29T17:25:42-05:00",
+          "sourceManifestSha256": "38454a5f26a760685e1d4cdfafd94b4a27ea8be2c710373872f590c963877701",
           "currentGradeInputsSha256": "44f802f04e3fc6afaf1349b1346eedd585209959c83a4a435152be2d686be6c4",
           "dailyRefreshSha256": "5250e431d9c4d835d4e7535bf2da50941a473c32270e936d43000541f4015a5a",
           "currentTeamsSha256": "175d849d79c9428c009963a4af5052f44c2bf5f42c70a757d1800925e3d8888d",
@@ -1583,7 +1583,7 @@
         "boundary": "Comparison similarity/blend fit is heuristic descriptive matching, not a calibrated probability or future-career prediction."
       },
       "teamFit": {
-        "modelVersion": "code-sha256:051d3418ff72f7ac00cfc65c14eec309392165cdc4daa88e74f9a76ad426434f",
+        "modelVersion": "code-sha256:1b5747b8708b89e63b9c3d2e676f33e9b264597bab448ac1be1b983f14f369dc",
         "evidenceStatus": "descriptive",
         "predictiveAccuracyClaim": {
           "supported": false,
