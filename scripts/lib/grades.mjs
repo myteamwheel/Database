@@ -181,7 +181,7 @@ export function dependencyTree() {
  * Build one grade. `mode` is 'percentile' (relative standing) or 'robust' (magnitude).
  * Returns components, coverage, the shrunk composite and the mapped 0-9.9999 grade.
  */
-export function buildGrade(rows, norm, { basis = 'perGame', mode = 'percentile', K } = {}) {
+export function buildGrade(rows, norm, { basis = 'perGame', mode = 'percentile', K, explain } = {}) {
   const mins = norm.map((x) => x.min || 0);
   const sorted = [...mins].sort((a, b) => a - b);
   const medianMin = sorted[Math.floor(sorted.length / 2)] || 1;
@@ -248,6 +248,11 @@ export function buildGrade(rows, norm, { basis = 'perGame', mode = 'percentile',
   const grade = shrunk.map((v) => (fin(v)
     ? Number((clamp((v - A.lo) / (A.hi - A.lo), 0, 1) * 9.9999).toFixed(4))
     : null));
+
+  if (explain) rows.forEach((row,i)=>explain(row,{
+    basis,mode,K:k,prior,raw:raw[i],adjusted:shrunk[i],result:grade[i],components:components[i],
+    transformed:Object.fromEntries(Object.entries(transformed).map(([key,values])=>[key,values[i]]))
+  }));
 
   const overallCoverage = coverage.map((cov) => {
     const have = Object.values(cov).reduce((a, x) => a + x.have, 0);

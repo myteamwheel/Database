@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {halvesFor} from '../scripts/lib/sources.mjs';
 import {combineHalves} from '../scripts/lib/combine.mjs';
+import {buildGrade} from '../scripts/lib/grades.mjs';
 import {computeCustom} from '../scripts/lib/metrics.mjs';
 import {advancedTable,gradeCurrentRows} from '../scripts/lib/current-season-grades.mjs';
 import {specialistMaps} from '../scripts/lib/current-specialists.mjs';
@@ -47,15 +48,28 @@ export function addWorksheets(data,rows,gl) {
       if(!r)return;
       r.worksheet=sheet;
     };
-    computeCustom(ids.map(id=>combineHalves(rs.get(id)||{},sc.get(id)||{})),{
+    const historicalPlayers=new Map(pool.map(p=>[p.nbaPersonId,p]));
+    const originals=ids.map(id=>historicalPlayers.get(id));
+    const historical=computeCustom(ids.map(id=>combineHalves(rs.get(id)||{},sc.get(id)||{})),{
       explain(i,sheet,scores){
-        const p=pool.find(p=>p.nbaPersonId===ids[i]);
+        const p=originals[i];
         const r=p&&old.get(String(p.playerId));
         if(!r)return;
         for(const [key,v] of Object.entries(r.scores.custom))assert.equal(scores[key]??null,v,r.name+' '+key);
         attach(r,sheet);
       }
     });
+    function gradeRecorder(group) {
+      return (p,sheet)=>{
+        const r=p&&group.get(String(p.playerId));
+        if(!r)return;
+        const key=sheet.mode==='robust'?'magnitude':sheet.basis==='per36'?'rate':'grade';
+        assert.equal(sheet.result,r.scores[key],r.name+' '+key);
+        (r.gradeSheets??={})[key]=sheet;
+      };
+    }
+    for(const opts of [{},{basis:'per36'},{mode:'robust'}])
+      buildGrade(originals,historical.norm,{...opts,explain:gradeRecorder(old)});
     const archived=teamTotals(isNba?read('stints_nba'):[...read('stints_gleague_regular'),...read('stints_gleague_showcase')],teamId);
     function addBox(group,totals) {
       for(const r of group.values()){
@@ -65,6 +79,11 @@ export function addWorksheets(data,rows,gl) {
         assert.equal(t?.gp,r.line.gp,'Team games: '+r.name);
         r.teamTotals={...t,min:r.year===data.season?t.min:(r.line.min??r.line.mpg*r.line.gp)};
         const b=r.teamTotals;
+        if(r.year!==data.season && r.seasonGp===b.gp && r.worksheet) {
+          const n=r.worksheet.inputs;
+          for(const [key,rate] of [['pfd','pfd36'],['blka','blka36']])
+            if(b[key]==null && Number.isFinite(n[rate]))b[key]=Math.round(n[rate]*n.min/36);
+        }
         for(const k of ['pts','reb','ast','stl','blk','tov','fg3m'])r.line[k]=b[k]/b.gp;
         r.line.min=b.min;r.line.mpg=b.min/b.gp;
       }
@@ -77,7 +96,7 @@ export function addWorksheets(data,rows,gl) {
       const actual=isNba?actualNba.players:actualGl.phases[type].players;
       const grades=gradeCurrentRows(pool,actual,phase.stats.resultSets[0],advancedTable(payload,{leagueId,seasonType:type}),{
         specialists:specialistMaps(specialists,leagueId,type,nba.completedThrough),
-        explain:(p,sheet)=>attach(current.get(String(p.playerId)),sheet)
+        explain:(p,sheet)=>attach(current.get(String(p.playerId)),sheet),explainGrade:gradeRecorder(current)
       });
       for(const r of current.values()){
         for(const [k,v] of Object.entries(r.scores.custom))assert.equal(grades.get(r.id)?.custom[k]??null,v,r.name+' '+k);
