@@ -17,6 +17,8 @@ on:
     branches: [main, v3-official-data]
     paths:
       - 'public/**'
+      - 'nets.*'
+      - 'nets/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -102,6 +104,7 @@ jobs:
           # deployed fine and 404'd on its own script. A glob cannot go stale that way.
           cp *.html *.js *.css _site/
           cp -R public/. _site/public/
+          node nets/build.mjs _site/public/nets-data.json
           # .nojekyll stops GitHub stripping paths that begin with an underscore.
           touch _site/.nojekyll
           # Every <script src> and <link href> the pages reference must exist in _site, or the
