@@ -9,7 +9,7 @@ export function advancedTable(payload,{leagueId,seasonType,season='2026-27'}){
  if(!Array.isArray(t?.rowSet)||!Array.isArray(t?.headers)||new Set(t.headers).size!==t.headers.length||needed.some(k=>!t.headers.includes(k)))throw new Error('Current advanced schema mismatch');
  const out=new Map();for(const row of t.rowSet){const r=Object.fromEntries(t.headers.map((k,i)=>[k,row[i]]));if(row.length!==t.headers.length||!Number.isSafeInteger(r.PLAYER_ID)||r.PLAYER_ID<=0||out.has(r.PLAYER_ID)||!Number.isSafeInteger(r.GP)||r.GP<1||!Number.isFinite(r.MIN)||r.MIN<0||needed.slice(3).some(k=>r[k]!==null&&!Number.isFinite(r[k])))throw new Error('Invalid current advanced identity/value');out.set(r.PLAYER_ID,r);}return out;
 }
-export function gradeCurrentRows(players,actualById,baseTable,advanced,{specialists={}}={}){
+export function gradeCurrentRows(players,actualById,baseTable,advanced,{specialists={},explain}={}){
  const ix=Object.fromEntries(baseTable.headers.map((k,i)=>[k,i]));
  const base=new Map(baseTable.rowSet.map(r=>[r[ix.PLAYER_ID],Object.fromEntries(baseTable.headers.map((k,i)=>[k,r[i]]))]));
  const publishedIds=new Set(players.map(p=>Number(p.nbaPersonId||p.playerId)));if(Object.keys(actualById).some(id=>!publishedIds.has(Number(id))))throw new Error('Measured participant missing from database');
@@ -30,7 +30,7 @@ export function gradeCurrentRows(players,actualById,baseTable,advanced,{speciali
  }
  if(!eligible.length)return new Map();
  const g=buildGrade(eligible,norm),r=buildGrade(eligible,norm,{basis:'per36'}),m=buildGrade(eligible,norm,{mode:'robust'});
- const custom=computeCustom(official,{K:g.model.K}).custom;
+ const custom=computeCustom(official,{K:g.model.K,explain:explain && ((i,sheet)=>explain(eligible[i],sheet))}).custom;
  for(let i=0;i<eligible.length;i++){
    const n=norm[i],present=keys=>keys.every(k=>typeof n[k]==='number'&&Number.isFinite(n[k]));
    for(const [name,keys]of Object.entries({selfCreatedPts36:['pctUast2pm','pctUast3pm'],selfCreatedPts36Raw:['pctUast2pm','pctUast3pm'],creationLoad36:['pctUastFgm'],shotLocationValue:['pctPtsPaint','pctPts3pt','pctPtsFt','pctPts2ptMr']}))if(!present(keys))custom[i][name]=null;

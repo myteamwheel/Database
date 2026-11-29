@@ -1,5 +1,6 @@
 // Run during Pages assembly against the same verified snapshot as the main site.
 import fs from 'node:fs';
+import {addWorksheets} from './worksheets.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
@@ -137,6 +138,7 @@ function checkMagnitude(r,prior) {
   s.magnitudePrior=prior;
   s.magnitudeAdjusted=adjusted;
 }
+addWorksheets(data,rows,gl);
 const fieldNames={};
 for(const [key,v] of Object.entries(data.fieldCatalog)){
   const [lg,field]=key.split(':'); const k=field?.replace(/^stats\./,'');

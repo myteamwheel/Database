@@ -43,7 +43,7 @@ function quantile(sorted, q) {
  * leading Chaos Points. Shrinking the metrics themselves — not just the headline grade — is what
  * stops that, and it is the same correction the grade already applies.
  */
-export function stabilize(values, minutes, K) {
+export function stabilize(values, minutes, K, recordLimits) {
   const present = values.map((v, i) => ({ v: num(v), m: num(minutes[i]) || 0, i })).filter((x) => fin(x.v));
   if (!present.length) return values.map(() => null);
   const sorted = present.map((x) => x.v).sort((a, b) => a - b);
@@ -52,6 +52,7 @@ export function stabilize(values, minutes, K) {
   const mean = wsum > 0
     ? present.reduce((a, x) => a + clamp(x.v, lo, hi) * x.m, 0) / wsum
     : present.reduce((a, x) => a + x.v, 0) / present.length;
+  recordLimits?.({lo, hi, mean});
   return values.map((v, i) => {
     if (!fin(v)) return null;
     const m = num(minutes[i]) || 0;
@@ -174,7 +175,12 @@ export function computeCustom(rows, opts = {}) {
   // Same K as the grade. These were 0.6 while the grade moved to 0.8, so the comment below
   // claiming "the same correction the grade already applies" was not true.
   const K = opts.K ?? Math.round((sortedMin[Math.floor(sortedMin.length / 2)] || 1) * (opts.kFactor ?? K_FACTOR));
-  const S = (vals) => stabilize(vals, mins, K);
+  const limits = {}, raw = {};
+  function S(values, metric) {
+    if (!opts.explain || !metric) return stabilize(values, mins, K);
+    raw[metric] = values;
+    return stabilize(values, mins, K, bounds => { limits[metric] = bounds; });
+  }
 
   // --- unit-carrying, before stabilisation ---------------------------------
   const rawSelfCreated = n.map((x) => {
@@ -211,16 +217,16 @@ export function computeCustom(rows, opts = {}) {
   const pieCurve = referenceCurve(usg, n.map((x) => x.pie), mins.map((m, i) => (poss[i] >= possFloor ? m : 0)), { bins: 8 });
   const rawImpactOE = n.map((x) => (fin(x.usg) && fin(x.pie) ? (x.pie - pieCurve(x.usg)) * 100 : null));
 
-  const selfCreatedPts36 = S(rawSelfCreated);
-  const situationalPts36 = S(rawSituational);
-  const possessionSwing36 = S(rawSwing);
-  const defensiveSwing36 = S(rawDefSwing);
-  const whistleDiff36 = S(rawWhistle);
-  const disruptionPerFoul = S(rawDisruptFoul);
-  const creationLoad36 = S(rawCreation);
-  const paintPts36 = S(rawPaint);
-  const efficiencyOverExpected = S(rawEoe);
-  const impactOverExpected = S(rawImpactOE);
+  const selfCreatedPts36 = S(rawSelfCreated, 'selfCreatedPts36');
+  const situationalPts36 = S(rawSituational, 'situationalPts36');
+  const possessionSwing36 = S(rawSwing, 'possessionSwing36');
+  const defensiveSwing36 = S(rawDefSwing, 'defensiveSwing36');
+  const whistleDiff36 = S(rawWhistle, 'whistleDiff36');
+  const disruptionPerFoul = S(rawDisruptFoul, 'disruptionPerFoul');
+  const creationLoad36 = S(rawCreation, 'creationLoad36');
+  const paintPts36 = S(rawPaint, 'paintPts36');
+  const efficiencyOverExpected = S(rawEoe, 'efficiencyOverExpected');
+  const impactOverExpected = S(rawImpactOE, 'impactOverExpected');
 
   // --- 0-100 indices, built from the stabilised inputs ----------------------
   const shotLocationValue = n.map((x) => {
@@ -294,6 +300,15 @@ export function computeCustom(rows, opts = {}) {
     paintPts36Raw: round(rawPaint[i], 2),
   }));
 
+  if (opts.explain) {
+    const ranks = {pPts,pReb,pAst,pStk,pTs,pDreb,pDefWs,pOff,pDefInv,pSelfShare,pUsg};
+    rows.forEach((row,i) => opts.explain(i, {
+      inputs: {...n[i], expectedTs:tsCurve(n[i].usg), expectedPie:pieCurve(n[i].usg),
+        ...Object.fromEntries(Object.entries(ranks).map(([key,values])=>[key,values[i]]))},
+      raw:Object.fromEntries(Object.entries(raw).map(([key,values])=>[key,values[i]])),
+      limits, K
+    }, custom[i]));
+  }
   return { custom, norm: n, K, possFloor, stabilised: true };
 }
 

@@ -79,3 +79,21 @@ export const num = (v) => {
 };
 export const safeDiv = (a, b) => (num(a) === null || !num(b) ? null : num(a) / num(b));
 export const round = (v, d = 3) => (v === null || !Number.isFinite(v) ? null : Number(v.toFixed(d)));
+
+export function halvesFor(dir) {
+  const sets = {
+    totals: loadOfficial(dir, 'base_totals'),
+    advanced: loadOfficial(dir, 'advanced'),
+    misc: loadOfficial(dir, 'misc'),
+    scoring: loadOfficial(dir, 'scoring'),
+    usage: loadOfficial(dir, 'usage'),
+    defense: loadOfficial(dir, 'defense'),
+  };
+  const idx = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, byId(v)]));
+  const ids = new Set(sets.totals.map((r) => r.PLAYER_ID));
+  const out = new Map();
+  for (const id of ids) {
+    out.set(id, Object.fromEntries(Object.entries(idx).map(([k, m]) => [k, m.get(id) || null])));
+  }
+  return out;
+}

@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadOfficial, byId, resolveName, num, round } from './lib/sources.mjs';
+import { loadOfficial, halvesFor, byId, resolveName, num, round } from './lib/sources.mjs';
 import { combineHalves } from './lib/combine.mjs';
 import { computeCustom, cohortRanks } from './lib/metrics.mjs';
 import { buildGrade, dependencyTree, effectiveConceptWeights, INGREDIENTS, MIN_COVERAGE,
@@ -108,24 +108,6 @@ function compactHistoryFor(personId) {
 
 
 /* ------------------------------------------------------------------ sources */
-
-function halvesFor(dir) {
-  const sets = {
-    totals: loadOfficial(dir, 'base_totals'),
-    advanced: loadOfficial(dir, 'advanced'),
-    misc: loadOfficial(dir, 'misc'),
-    scoring: loadOfficial(dir, 'scoring'),
-    usage: loadOfficial(dir, 'usage'),
-    defense: loadOfficial(dir, 'defense'),
-  };
-  const idx = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, byId(v)]));
-  const ids = new Set(sets.totals.map((r) => r.PLAYER_ID));
-  const out = new Map();
-  for (const id of ids) {
-    out.set(id, Object.fromEntries(Object.entries(idx).map(([k, m]) => [k, m.get(id) || null])));
-  }
-  return out;
-}
 
 function extraFor(dir, files) {
   const out = {};
