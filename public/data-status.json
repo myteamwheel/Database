@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "publicationId": "2025-26-20261208021729-7d4e41290bdc",
+  "publicationId": "2025-26-20261208233853-e9f0d61c879f",
   "season": "2025-26",
-  "publishedAt": "2026-12-08T02:17:29.360Z",
-  "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-  "dataSha256": "7d4e41290bdcde8580b07ff376a0e27806f2cde635d14f9eff475a68f98b2380",
+  "publishedAt": "2026-12-08T23:38:53.010Z",
+  "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+  "dataSha256": "e9f0d61c879f184a76b2e5e0546161232f74ac9a7449988156cb25217e5260a8",
   "previousSuccessfulPublication": {
-    "publicationId": "2025-26-20261206204234-4ad12ee163d1",
-    "publishedAt": "2026-12-06T20:42:34.256Z",
-    "dataSha256": "4ad12ee163d19addccc3ed2ed69f31988b330dc6027b4d06e028163a19a59d1d"
+    "publicationId": "2025-26-20261208021729-7d4e41290bdc",
+    "publishedAt": "2026-12-08T02:17:29.360Z",
+    "dataSha256": "7d4e41290bdcde8580b07ff376a0e27806f2cde635d14f9eff475a68f98b2380"
   },
   "sourceDomains": {
     "officialStats": {
@@ -27,26 +27,26 @@
       "limitation": "Tracked official-stat files predate per-source refresh manifests; exact fetch time and row-level change history are unavailable.",
       "currentSeason": {
         "season": "2026-27",
-        "asOf": "2026-12-08T02:18:24.069Z",
-        "completedGames": 336,
-        "sha256": "6f1916dbd12d95f3385d58f10c2be8e4e63807795c7cd2cbfb1c8100297f485b",
+        "asOf": "2026-12-08T23:39:48.214Z",
+        "completedGames": 340,
+        "sha256": "33b250f1fd18c9c136b34c69991b32288b083138dc2680eea7e34fac68833f32",
         "sources": [
           "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
-          "https://stats.gleague.nba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=12%2F06%2F2026&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=Totals&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&TwoWay=0&VsConference=&VsDivision=&Weight=",
-          "https://stats.gleague.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=12%2F06%2F2026&Direction=ASC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE"
+          "https://stats.gleague.nba.com/stats/leaguedashplayerstats?College=&Conference=&Country=&DateFrom=&DateTo=12%2F07%2F2026&Division=&DraftPick=&DraftYear=&GameScope=&GameSegment=&Height=&LastNGames=0&LeagueID=00&Location=&MeasureType=Base&Month=0&OpponentTeamID=0&Outcome=&PORound=0&PaceAdjust=N&PerMode=Totals&Period=0&PlayerExperience=&PlayerPosition=&PlusMinus=N&Rank=N&Season=2026-27&SeasonSegment=&SeasonType=Regular+Season&ShotClockRange=&StarterBench=&TeamID=0&TwoWay=0&VsConference=&VsDivision=&Weight=",
+          "https://stats.gleague.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=12%2F07%2F2026&Direction=ASC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE"
         ],
         "dashboardCorrections": [
           {
             "playerId": 1629651,
             "field": "REB",
-            "dashboard": 46,
-            "gameLog": 47
+            "dashboard": 49,
+            "gameLog": 50
           },
           {
             "playerId": 1629651,
             "field": "DREB",
-            "dashboard": 34,
-            "gameLog": 35
+            "dashboard": 35,
+            "gameLog": 36
           },
           {
             "playerId": 1629660,
@@ -65,10 +65,10 @@
     },
     "rosterProjectionInputs": {
       "status": "ok",
-      "checkedAt": "2026-12-08T02:18:13.123Z",
-      "fetchedAt": "2026-12-08T02:18:13.123Z",
+      "checkedAt": "2026-12-08T23:39:36.881Z",
+      "fetchedAt": "2026-12-08T23:39:36.881Z",
       "asOf": "2026-12-08",
-      "sha256": "7be7371b4d141e1768af7d52071203d732679d91c965a37d1b9de3a78ddc5a1f",
+      "sha256": "9c5cf06fbab26238bc36c752c15184a688e063ada789a5ec2bddcb187d6738a3",
       "source": "stats.nba.com/stats/playerindex",
       "projectionInputsSha256": "d6591b7be506ab239b4ac8d05b9287eb992755dbf2de301cc8bc5f06e00f7d6c",
       "projectionInputsFetchedAt": "2026-09-26T04:28:41.551Z",
@@ -92,23 +92,23 @@
     },
     "injuries": {
       "status": "partial",
-      "checkedAt": "2026-12-08T02:18:21.447Z",
-      "fetchedAt": "2026-12-08T02:18:21.447Z",
-      "asOf": "2026-12-08T02:00:00.000Z",
-      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_09_00PM.pdf",
-      "sha256": "13e46cc2a26f587e07710ccdf146c0395a0267309fe081de158e75ef10f0f199",
-      "confirmedPlayers": 56,
+      "checkedAt": "2026-12-08T23:39:45.449Z",
+      "fetchedAt": "2026-12-08T23:39:45.449Z",
+      "asOf": "2026-12-08T23:30:00.000Z",
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_06_30PM.pdf",
+      "sha256": "961c3a89980b990b8659b56b984ea63adb44398bc6742e57ae0fc30794a69785",
+      "confirmedPlayers": 17,
       "unresolvedPlayers": 0,
       "notSubmitted": [],
       "limitation": "Dated official game-specific injury report. Unsubmitted teams and players absent from the report are not medical clearance. Upcoming Out listings affect remaining-season expected appearances only; no recovery duration is inferred."
     },
     "news": {
       "status": "partial",
-      "checkedAt": "2026-12-08T02:18:58.752Z",
-      "fetchedAt": "2026-12-08T02:18:58.752Z",
-      "asOf": "2026-12-08T02:11:26Z",
+      "checkedAt": "2026-12-08T23:40:23.469Z",
+      "fetchedAt": "2026-12-08T23:40:23.469Z",
+      "asOf": "2026-12-08T23:07:30Z",
       "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=100",
-      "sha256": "9918ac0e39988b1422d8af6dfd4de4179e764bd7a2e60087e3fbe268c39e1d9d",
+      "sha256": "8a6fcc5acd6c1c4a050650be46bf617a8695fdf513dc7b8ba22f68460ac783d4",
       "articles": 50,
       "limitation": "Latest ESPN NBA feed, up to 50 articles. Only explicitly tagged athlete names are joined; no article is not evidence that no news exists."
     },
@@ -157,12 +157,12 @@
     "leagues": {
       "NBA": {
         "state": "partial",
-        "rows": 667,
+        "rows": 668,
         "seasonData": {
           "state": "partial",
           "counts": {
             "complete": 582,
-            "partial": 85,
+            "partial": 86,
             "fallback": 0,
             "unavailable": 0
           }
@@ -172,19 +172,19 @@
           "counts": {
             "complete": 590,
             "partial": 0,
-            "fallback": 77,
+            "fallback": 78,
             "unavailable": 0
           }
         }
       },
       "GLEAGUE": {
         "state": "partial",
-        "rows": 781,
+        "rows": 782,
         "seasonData": {
           "state": "partial",
           "counts": {
             "complete": 561,
-            "partial": 220,
+            "partial": 221,
             "fallback": 0,
             "unavailable": 0
           }
@@ -192,7 +192,7 @@
         "projections": {
           "state": "partial",
           "counts": {
-            "complete": 589,
+            "complete": 590,
             "partial": 0,
             "fallback": 6,
             "unavailable": 186
@@ -203,12 +203,12 @@
   },
   "modelProvenance": {
     "schemaVersion": 1,
-    "buildCommit": "0002f57",
-    "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-    "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-    "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-    "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-    "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+    "buildCommit": "67aae93",
+    "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+    "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+    "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+    "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+    "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
     "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba",
     "dependencyAudit": {
       "policy": "transitive-static-esm-v1",
@@ -411,12 +411,12 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba",
           "interfaceDefaultsSha256": "b28051ae139b35c443412e9539190bce71c37686bf44ce8993be6debfab2c000",
           "interactiveConfiguration": "Custom score uses up to four user-selected fields and weights, tied within-cohort percentiles, missing-ingredient renormalization and explicit mixed-scope consent; configuration and cohort/filter state are preserved in the browser URL."
@@ -517,12 +517,12 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba",
           "modelCardSha256": "149d59e0f8c1ebae2cc8b157799116656afd5f713fcacdee2997d7310925f91a",
           "projectionInputsSha256": "d6591b7be506ab239b4ac8d05b9287eb992755dbf2de301cc8bc5f06e00f7d6c",
@@ -532,15 +532,15 @@
           "entryProductionModelSha256": "1f697e135061847176618b5d47e1f9448591f21aa33f80afda1edb1cf3e7fdbe",
           "birthdatesSha256": "f39c85b51a1d304e23b746e3a6b8d92cae32f8e96c691b73136cea08a2ba5beb",
           "individualBiosSha256": "0cac28052bf9c9a0629cccc7ee2e5c6dac04ea9e490c1f51475765671950c9d4",
-          "seasonProgressSha256": "6f1916dbd12d95f3385d58f10c2be8e4e63807795c7cd2cbfb1c8100297f485b",
-          "gLeagueProgressSha256": "01b6b3133272d2858a3dfa1c71500b2816a013d832cfd2dbb20c3622914a01ef",
-          "gLeagueRostersSha256": "5163456a2a5ce7d24ca7abfda65455f84538be9d61df4050242d9358dc34f611",
-          "gLeagueIndexSha256": "7b4798c6d02ae1a347a17cfc8c05b46990222523ea64004efcaa8e02fa20487c",
-          "twoWayRosterSha256": "d8b9d8c5d0d64afd73ab499d861ca87fb3f8cc231c578f39d5aa1a2ec49f0bd6",
-          "injuriesSha256": "13e46cc2a26f587e07710ccdf146c0395a0267309fe081de158e75ef10f0f199",
-          "newsSha256": "9918ac0e39988b1422d8af6dfd4de4179e764bd7a2e60087e3fbe268c39e1d9d",
+          "seasonProgressSha256": "33b250f1fd18c9c136b34c69991b32288b083138dc2680eea7e34fac68833f32",
+          "gLeagueProgressSha256": "24155541780c58c8fe76724c3573eec035ad5c003d77ef3099777ed7b4930cc6",
+          "gLeagueRostersSha256": "29745b4f2702fe8938e9afbb439c192d202ee8af6724d0aadfa6b5e5f8f24a0f",
+          "gLeagueIndexSha256": "b4398e15806c39ebf31f97a9a3a0f0c178e92eaaca42960be472d834c908f7c3",
+          "twoWayRosterSha256": "1e0a235972bcd444832387c6ee3d1a3a2912a9599eed3990115ef7673e2fec76",
+          "injuriesSha256": "961c3a89980b990b8659b56b984ea63adb44398bc6742e57ae0fc30794a69785",
+          "newsSha256": "8a6fcc5acd6c1c4a050650be46bf617a8695fdf513dc7b8ba22f68460ac783d4",
           "publishedInputsSha256": "d6591b7be506ab23",
-          "rosterSha256": "70be452d868ef24df4b2a5d07ce1c26be80ae730c8e6c2815c3bf8b26247fa94",
+          "rosterSha256": "a3d188ed74f965ec9fa8121d843d14b73c30ecb2344835b5bb1adf69f38e064b",
           "rostersAsOf": "2026-12-08"
         },
         "source": "Frozen projection inputs/model card plus the published current-roster context"
@@ -643,12 +643,12 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba"
         },
         "source": "Published season/player history and current database rows; unavailable availability/transaction/lineup evidence stays unavailable"
@@ -807,31 +807,31 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba",
           "baselineSeason": "2025-26",
           "rotationVersion": "rotation-tulip-v2",
           "gLeagueRotationModelSha256": "887ff87915d5ad8a716b82bd75c4253b31214dfcad8ff78cac91d5322691568f",
-          "gLeagueRotationLogsSha256": "01b6b3133272d2858a3dfa1c71500b2816a013d832cfd2dbb20c3622914a01ef",
-          "gLeagueRotationRosterSha256": "5163456a2a5ce7d24ca7abfda65455f84538be9d61df4050242d9358dc34f611",
+          "gLeagueRotationLogsSha256": "24155541780c58c8fe76724c3573eec035ad5c003d77ef3099777ed7b4930cc6",
+          "gLeagueRotationRosterSha256": "29745b4f2702fe8938e9afbb439c192d202ee8af6724d0aadfa6b5e5f8f24a0f",
           "projectionRawInputsSha256": "d6591b7be506ab239b4ac8d05b9287eb992755dbf2de301cc8bc5f06e00f7d6c",
           "birthdatesSha256": "f39c85b51a1d304e23b746e3a6b8d92cae32f8e96c691b73136cea08a2ba5beb",
           "individualBiosSha256": "0cac28052bf9c9a0629cccc7ee2e5c6dac04ea9e490c1f51475765671950c9d4",
-          "twoWayRosterSha256": "d8b9d8c5d0d64afd73ab499d861ca87fb3f8cc231c578f39d5aa1a2ec49f0bd6",
+          "twoWayRosterSha256": "1e0a235972bcd444832387c6ee3d1a3a2912a9599eed3990115ef7673e2fec76",
           "rotationBaselineSeason": "2026-27",
           "rotationCenterEvidenceSha256": "f7722a903a0416f045c66c48b88d2253f7a3d79ab8498067e5dc91ff26bc616c",
-          "currentStatsSha256": "6f1916dbd12d95f3385d58f10c2be8e4e63807795c7cd2cbfb1c8100297f485b",
-          "injurySha256": "13e46cc2a26f587e07710ccdf146c0395a0267309fe081de158e75ef10f0f199",
+          "currentStatsSha256": "33b250f1fd18c9c136b34c69991b32288b083138dc2680eea7e34fac68833f32",
+          "injurySha256": "961c3a89980b990b8659b56b984ea63adb44398bc6742e57ae0fc30794a69785",
           "projectionCardSha256": "149d59e0f8c1ebae2cc8b157799116656afd5f713fcacdee2997d7310925f91a",
           "entryModelSha256": "1f697e135061847176618b5d47e1f9448591f21aa33f80afda1edb1cf3e7fdbe",
           "entryInputsSha256": "824a7e3a96553c4de6a4e96bc7d712a0131602fef331b5b5b6834300a4fe12c9",
           "rostersAsOf": "2026-12-08",
-          "rosterSha256": "70be452d868ef24df4b2a5d07ce1c26be80ae730c8e6c2815c3bf8b26247fa94"
+          "rosterSha256": "a3d188ed74f965ec9fa8121d843d14b73c30ecb2344835b5bb1adf69f38e064b"
         },
         "source": "Historical value evidence plus current NBA rosters, college/observed-role workload forecasts, game-specific availability and position-constrained rotations"
       },
@@ -933,12 +933,12 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba",
           "cardSha256": "96cb2f34c6cd06c3",
           "frozenAt": "2026-08-21T01:24:50.909Z",
@@ -968,12 +968,12 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba",
           "nbaHistory": "2009-10 through 2025-26",
           "gleagueHistory": "2014-15 through 2025-26"
@@ -1086,14 +1086,14 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba",
-          "rosterSha256": "70be452d868ef24df4b2a5d07ce1c26be80ae730c8e6c2815c3bf8b26247fa94",
+          "rosterSha256": "a3d188ed74f965ec9fa8121d843d14b73c30ecb2344835b5bb1adf69f38e064b",
           "rostersAsOf": "2026-12-08",
           "interfaceDefaultsSha256": "b28051ae139b35c443412e9539190bce71c37686bf44ce8993be6debfab2c000",
           "interactiveConfiguration": "Selected league, player, fields, weights, ranking cohort, filters and mixed-scope permission are user inputs preserved in the browser URL; not fitted model parameters."
@@ -1122,12 +1122,12 @@
         "dependencyPolicy": "transitive-static-esm-v1",
         "inputVersion": {
           "season": "2025-26",
-          "buildGeneratedAt": "2026-12-08T02:17:29.360Z",
-          "sourceManifestSha256": "df5888e9e07b6595306b3fecdd3fd503e0ac6057e67d40f6f4f9f41404f69b35",
-          "currentGradeInputsSha256": "0f2e51587e176e45a0ee51616a9fe35ddc4fa3eccc0171361008e9777a3369fc",
-          "dailyRefreshSha256": "19c2c01bbdc3ec62e5dbbb31c895ff98de8a02ee89457d5ec324343ab1bb99b8",
-          "currentTeamsSha256": "477f56b4898476d894ee15bd814775440df32471a1a04d0799702d083bc7e5be",
-          "currentSpecialistSha256": "3583dce2ce97c6cda4e86c0a4244fbd90bb799b2af79f6f71907e7571929aae1",
+          "buildGeneratedAt": "2026-12-08T23:38:53.010Z",
+          "sourceManifestSha256": "5eef893257e155a86dc7dd6988992797b600988152bf157f7f5294dd5f02f5be",
+          "currentGradeInputsSha256": "a02c4167bc7230cc83f94cae3483473a898fc8d236128fa508130629a0cd18f1",
+          "dailyRefreshSha256": "455714ec982c346e2db5ed6bd20208014efa387fb85f49628f577b0c428f918a",
+          "currentTeamsSha256": "76bad56ed4d8a73c706fd354af87ef6a9e2dcff58c139ac64542918111f9e738",
+          "currentSpecialistSha256": "758cd2068b67b02a67dcb23e327cb1e499368b35ab7e15b4d2286a116eaec3d5",
           "seasonReviewSha256": "626bf9e1e05fb4783a1db45febc04b43e11854ee5bf958e9562846f8cd351dba"
         },
         "source": "Same-season dual-league player sample with explicitly reported sample thresholds and held-out limitations"
