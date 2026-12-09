@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {canonicalStatistic} from './serialized-statistic.mjs';
 import {halvesFor} from '../scripts/lib/sources.mjs';
 import {combineHalves} from '../scripts/lib/combine.mjs';
 import {buildGrade} from '../scripts/lib/grades.mjs';
@@ -55,7 +56,7 @@ export function addWorksheets(data,rows,gl) {
         const p=originals[i];
         const r=p&&old.get(String(p.playerId));
         if(!r)return;
-        for(const [key,v] of Object.entries(r.scores.custom))assert.equal(scores[key]??null,v,r.name+' '+key);
+        for(const [key,v] of Object.entries(r.scores.custom))assert.equal(canonicalStatistic(scores[key]??null),canonicalStatistic(v),r.name+' '+key);
         attach(r,sheet);
       }
     });
@@ -99,7 +100,7 @@ export function addWorksheets(data,rows,gl) {
         explain:(p,sheet)=>attach(current.get(String(p.playerId)),sheet),explainGrade:gradeRecorder(current)
       });
       for(const r of current.values()){
-        for(const [k,v] of Object.entries(r.scores.custom))assert.equal(grades.get(r.id)?.custom[k]??null,v,r.name+' '+k);
+        for(const [k,v] of Object.entries(r.scores.custom))assert.equal(canonicalStatistic(grades.get(r.id)?.custom[k]??null),canonicalStatistic(v),r.name+' '+k);
       }
       addBox(current,teamTotals(logRows(phase.gameLog),teamId,true));
     }
