@@ -44,3 +44,27 @@ assert.deepEqual(await verifyMissingDashboardMinutes(phase, partialLog, [7], abs
   [{playerId:7,games:[{gameId:'A',seconds:3}],excluded:['B']}]);
 await assert.rejects(verifyMissingDashboardMinutes(phase, partialLog, [7], absent, alternate([7,8,9,10,11])),
   /Cannot verify/);
+
+
+// Two clubs, one stale dashboard appearance and two confirmed final boxes.
+const secondClub = 2;
+const multiTeamGames = [team('A'), {...team('C'),TEAM_ID:secondClub}, {...team('B'),TEAM_ID:secondClub}];
+const multiLog = new Map([[7,{GP:2,games:[game,{...game,GAME_ID:'C',TEAM_ID:secondClub,WL:'L'}]}]]);
+const multiPhase = {
+  stats:{resultSets:[table('LeagueDashPlayerStats',[{PLAYER_ID:7,TEAM_ID:secondClub,TEAM_COUNT:2,GP:3,MIN:1,PFD:0}])]},
+  teamGameLog:{resultSets:[table('LeagueGameLog',multiTeamGames)]}
+};
+const multiBox = id => {
+  const b = id==='B'?load('B'):box(id,'0:03','');
+  if(id!=='A') for(const t of b.resultSets){t.rowSet[0][t.headers.indexOf('TEAM_ID')]=secondClub;}
+  return b;
+};
+const multi = await reconcileDashboardExposure(multiPhase,multiLog,multiBox);
+assert.deepEqual(multi.exposureCorrections[0].played,['A','C']);
+assert.deepEqual(multi.exposureCorrections[0].dnps,['B']);
+assert.deepEqual(multi.resultSets[0].rowSet[0],[7,secondClub,2,2,0.1,null]);
+await assert.rejects(reconcileDashboardExposure(multiPhase,multiLog,id=>{
+  const b=multiBox(id);
+  if(id==='C')b.resultSets[1].rowSet[0][b.resultSets[1].headers.indexOf('TEAM_ID')]=1;
+  return b;
+}),/identity/);
