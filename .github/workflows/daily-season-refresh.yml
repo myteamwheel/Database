@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '17,47 * * * *'
       timezone: America/New_York
+  push:
+    branches: [v3-official-data]
+    paths: [.github/workflows/daily-season-refresh.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/dispatch-pages.mjs
       - name: Install verification tools and historical evidence
-        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.mode == 'refresh'
+        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
         run: |
           npm ci --no-audit --no-fund
           npx playwright install chromium
@@ -54,10 +57,10 @@ jobs:
           # the daily refresh updates current-season inputs only.
           npm run verify:local-history
       - name: Fetch current sources, rebuild scores and verify the complete release
-        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.mode == 'refresh'
+        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
         run: npm run refresh:daily
       - name: Publish the verified snapshots without overwriting concurrent work
-        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.mode == 'refresh'
+        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
