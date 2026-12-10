@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {reconcileDashboardSegments} from './lib/dashboard-segments.mjs';
 import {fetchJson} from './lib/refresh.mjs';
 import {parseSeasonProgress} from './lib/season-progress.mjs';
-import {completedDay,scheduleUrls,windowedUrl} from './lib/completed-window.mjs';
+import {completedDay,easternDate,gLeagueTeamLogUrls,scheduleUrls,windowedUrl} from './lib/completed-window.mjs';
 
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');
 const season='2026-27';
@@ -17,8 +17,7 @@ const [schedule,gLeagueSchedule]=await Promise.all([
   fetchJson(sourceUrls.schedule),
   fetchJson(scheduleUrls.gleague,{attempts:2}).catch(()=>null)
 ]);
-const candidate=completedDay({now,schedule,gLeagueSchedule,season});
-const glLogs=await Promise.all(['Showcase','Regular Season'].map(type=>{const u=new URL(sourceUrls.gameLog);u.searchParams.set('LeagueID','20');u.searchParams.set('PlayerOrTeam','T');u.searchParams.set('SeasonType',type);return fetchStats(windowedUrl(u.href,candidate));}));
+const glLogs=await Promise.all(gLeagueTeamLogUrls(sourceUrls.gameLog,easternDate(now)).map(fetchStats));
 const completedThrough=completedDay({now,schedule,gLeagueSchedule,season,gameLogs:glLogs});
 sourceUrls.stats=windowedUrl(sourceUrls.stats,completedThrough);sourceUrls.gameLog=windowedUrl(sourceUrls.gameLog,completedThrough);
 const [dashboard,gameLog]=await Promise.all([fetchStats(sourceUrls.stats),fetchStats(sourceUrls.gameLog)]);
