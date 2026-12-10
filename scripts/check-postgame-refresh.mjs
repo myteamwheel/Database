@@ -1,5 +1,5 @@
 import { readFile, appendFile } from 'node:fs/promises';
-import { completedDay, scheduleUrls } from './lib/completed-window.mjs';
+import { completedDay, easternDate, gLeagueTeamLogUrls, needsGLeagueFinals, scheduleUrls } from './lib/completed-window.mjs';
 import { fetchJson } from './lib/refresh.mjs';
 
 const snapshot=JSON.parse(await readFile('scripts/data/live/season-progress.json','utf8'));
@@ -12,7 +12,12 @@ let mode='refresh';
 try {
   const schedules=Object.values(scheduleUrls).map(url=>fetchJson(url,{timeoutMs:12000,attempts:1}));
   const [schedule,gLeagueSchedule]=await Promise.all(schedules);
-  const next=completedDay({schedule,gLeagueSchedule,season:snapshot.season});
+  const window={now:new Date(),schedule,gLeagueSchedule,season:snapshot.season};
+  const gameLogs=needsGLeagueFinals(window)
+    ? await Promise.all(gLeagueTeamLogUrls(snapshot.sourceUrls.gameLog,easternDate(window.now))
+      .map(url=>fetchJson(url,{timeoutMs:12000,attempts:1})))
+    : [];
+  const next=completedDay({...window,gameLogs});
   if (next<=snapshot.completedThrough) {
     const published=await source('https://myteamwheel.github.io/Database/public/nets-data.json').catch(()=>null);
     mode=published?.cutoff && published.cutoff<snapshot.completedThrough?'pages':'skip';
