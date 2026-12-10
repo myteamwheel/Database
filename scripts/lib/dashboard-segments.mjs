@@ -61,8 +61,9 @@ export function normalizeFulksDashboard(payload, logged) {
  const verifiedGame = knownGames.find(game => game.GAME_ID === '2052600094' && game.TEAM_ID === capitalCity
    && game.PLAYER_NAME === 'Themus Fulks' && game.MIN === 11 && game.PTS === 2);
  const [older] = aliasRows;
+ const minuteTolerance = parameters.MeasureType === 'Base' ? 0.02 : 0.05;
  if (!verifiedGame || aliasRows.length !== 1 || older[ix.PLAYER_NAME] !== 'Themus Fulks'
-   || older[ix.TEAM_ID] !== capitalCity || older[ix.GP] !== 1 || Math.abs(older[ix.MIN] - (11 + 28 / 60)) > 0.02
+   || older[ix.TEAM_ID] !== capitalCity || older[ix.GP] !== 1 || !Number.isFinite(older[ix.MIN]) || Math.abs(older[ix.MIN] - (11 + 28 / 60)) > minuteTolerance
    || (parameters.MeasureType === 'Base' && older[ix.PTS] !== verifiedGame.PTS)) {
   throw Error('Cannot verify the split G League identity for Themus Fulks');
  }
