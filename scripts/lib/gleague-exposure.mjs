@@ -55,25 +55,32 @@ export async function reconcileDashboardExposure(phase, logged, loadBox) {
   for (const [index, row] of rows.entries()) {
     const playerId = row[ix.PLAYER_ID], teamId = row[ix.TEAM_ID], log = logged.get(playerId);
     if (!log || row[ix.GP] <= log.GP) continue;
-    if (row[ix.TEAM_COUNT] !== 1 || log.games.some(g => g.TEAM_ID !== teamId)) {
-      throw Error('Cannot resolve multi-team appearance discrepancy for ' + playerId);
+    // Traded players may have a combined dashboard row. Verify each known club
+    // independently against final boxes before changing recorded appearances.
+    const teams = new Set(log.games.map(g => g.TEAM_ID));
+    if (Number.isSafeInteger(teamId) && teamId > 0) teams.add(teamId);
+    if (!teams.size || (Number.isInteger(row[ix.TEAM_COUNT]) && row[ix.TEAM_COUNT] > teams.size)) {
+      throw Error('Unknown club in appearance discrepancy for ' + playerId);
     }
-    const byId = new Map(log.games.map(g => [g.GAME_ID, g]));
-    const games = records(phase.teamGameLog.resultSets[0]).filter(g => g.TEAM_ID === teamId);
+    const byId = new Map(log.games.map(g => [g.GAME_ID + ':' + g.TEAM_ID, g]));
+    const games = records(phase.teamGameLog.resultSets[0]).filter(g => teams.has(g.TEAM_ID));
     const played = [], dnps = [];
     let seconds = 0;
     for (const game of games) {
       const id = game.GAME_ID;
+      const gameTeam = game.TEAM_ID;
       if (!boxes.has(id)) boxes.set(id, await loadBox(id));
       const box = boxes.get(id);
       const result = name => records(box.resultSets?.find(t => t.name === name));
-      const team = result('TeamStats').filter(t => t.TEAM_ID === teamId);
+      const team = result('TeamStats').filter(t => t.TEAM_ID === gameTeam);
       if (box.parameters?.GameID !== id || team.length !== 1 || team[0].GAME_ID !== id || team[0].PTS !== game.PTS) {
         throw Error('Individual box and final team result disagree for ' + id);
       }
-      const lines = result('PlayerStats').filter(p => p.PLAYER_ID === playerId);
-      const line = lines[0], entry = byId.get(id);
-      if (lines.length > 1 || (line && (line.GAME_ID !== id || line.TEAM_ID !== teamId))) throw Error('Conflicting player identity in box ' + id);
+      const matches = result('PlayerStats').filter(p => p.PLAYER_ID === playerId);
+      const lines = matches.filter(p => p.TEAM_ID === gameTeam);
+      const line = lines[0], entry = byId.get(id + ':' + gameTeam);
+      if (matches.length > 1 || (line && line.GAME_ID !== id)
+        || (entry && matches.length && !line)) throw Error('Conflicting player identity in box ' + id);
       if (!line && !entry) continue;
       if (!entry && line && !line.MIN && /^DNP\b/i.test(line.COMMENT) &&
           countingFields.every(k => line[k === 'TOV' ? 'TO' : k] == null || line[k === 'TOV' ? 'TO' : k] === 0)) {
@@ -87,7 +94,7 @@ export async function reconcileDashboardExposure(phase, logged, loadBox) {
       seconds += Number(time[1]) * 60 + Number(time[2]);
       played.push(id);
     }
-    if (played.length !== log.GP || dnps.length < row[ix.GP] - log.GP) throw Error('Insufficient DNP evidence for ' + playerId);
+    if (new Set(played).size !== log.GP || new Set(dnps).size < row[ix.GP] - log.GP) throw Error('Insufficient DNP evidence for ' + playerId);
     const wins = log.games.filter(g => g.WL === 'W').length;
     const values = { GP: log.GP, W: wins, L: log.GP - wins, W_PCT: wins / log.GP, MIN: seconds / 60 };
     for (const field of countingFields) values[field] = log.games.reduce((n, g) => n + g[field], 0);
