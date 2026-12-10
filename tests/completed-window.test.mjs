@@ -9,3 +9,14 @@ assert.equal(completedDay({now:new Date('2026-11-12T05:30:00Z'),gameLogs:[{resul
 assert.equal(new URL(windowedUrl('https://stats.gleague.nba.com/stats/leaguegamelog?LeagueID=20','2026-11-10')).searchParams.get('DateTo'),'11/10/2026');
 assert.equal(apiDate('2026-11-10'),'11/10/2026');assert.equal(gameInWindow({gameDateEst:'2026-11-11T00:00:00Z'},'2026-11-10'),false);
 console.log('Completed-day cutoff: both leagues, live games after midnight, DST and shared DateTo passed');
+
+const now=new Date('2026-12-10T23:59:00Z');
+const localDate='2026-12-10';
+const official=(leagueId,games)=>({leagueSchedule:{leagueId,seasonYear:'2026-27',gameDates:[{games}]}});
+const finalGame={gameDateEst:localDate+'T00:00:00Z',gameStatus:3};
+const nba=official('00',[finalGame]);
+const gl=official('20',[finalGame]);
+assert.equal(completedDay({now,schedule:nba,gLeagueSchedule:gl}),'2026-12-10','Both leagues final allows same-day publication');
+assert.equal(completedDay({now,schedule:nba,gLeagueSchedule:official('20',[{...finalGame,gameStatus:1}])}),'2026-12-09');
+assert.equal(completedDay({now,schedule:nba,gLeagueSchedule:official('00',[])}),'2026-12-09','Wrong G League scope cannot prove a complete day');
+assert.equal(completedDay({now,schedule:nba,gLeagueSchedule:gl,gameLogs:[{resultSets:[{headers:['GAME_DATE','WL'],rowSet:[[localDate,null]]}]}]}),'2026-12-09','A non-final official team log vetoes promotion');

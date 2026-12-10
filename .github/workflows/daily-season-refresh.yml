@@ -1,8 +1,11 @@
 name: Daily NBA and G League refresh
 on:
   schedule:
-    - cron: '17 7,10 * * *'
+    - cron: '17,47 * * * *'
       timezone: America/New_York
+  push:
+    branches: [v3-official-data]
+    paths: [.github/workflows/daily-season-refresh.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,7 +32,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - name: Check for a new complete game window
+        id: window
+        if: github.event_name == 'schedule'
+        run: node scripts/check-postgame-refresh.mjs
+      - name: Recover a verified Pages publication
+        if: steps.window.outputs.mode == 'pages'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/dispatch-pages.mjs
       - name: Install verification tools and historical evidence
+        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
         run: |
           npm ci --no-audit --no-fund
           npx playwright install chromium
@@ -44,8 +57,10 @@ jobs:
           # the daily refresh updates current-season inputs only.
           npm run verify:local-history
       - name: Fetch current sources, rebuild scores and verify the complete release
+        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
         run: npm run refresh:daily
       - name: Publish the verified snapshots without overwriting concurrent work
+        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -60,4 +75,4 @@ jobs:
           if [ -f scripts/data/refresh-runs/daily-latest.json ]; then
             node -e 'const fs=require("node:fs"),r=require("./scripts/data/refresh-runs/daily-latest.json");fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,`Current-season refresh: ${r.state}. ${r.stages.filter(s=>s.status==="ok").length} stages passed. ${r.failure||"Publication and Pages status appear in their following steps."}\n`);'
           fi
-          echo 'Schedule: 7:17 AM and 10:17 AM America/New_York. Source or verification failure retains the last published snapshot. GitHub run notifications and the Actions page show failures.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Schedule: checks at :17 and :47 each hour in America/New_York. Source or verification failure retains the last published snapshot. GitHub run notifications and the Actions page show failures.' >> "$GITHUB_STEP_SUMMARY"

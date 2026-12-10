@@ -1,5 +1,5 @@
 import {reconcileDashboardExposure,traditionalBoxUrl,verifyMissingDashboardMinutes} from './lib/gleague-exposure.mjs';
-import {reconcileDashboardSegments} from './lib/dashboard-segments.mjs';
+import {normalizeFulksDashboard,reconcileDashboardSegments} from './lib/dashboard-segments.mjs';
 import {reconcileSpears} from './lib/gleague-spears.mjs';
 import fs from 'node:fs';import {parseGLeagueProgress,reconcileGLeagueLogs,incompleteDashboardPlayers} from './lib/gleague-progress.mjs';
 import {windowedUrl} from './lib/completed-window.mjs';
@@ -23,7 +23,7 @@ for(const apiSeasonType of ['Showcase','Regular Season']){
  const [gameLog,teamGameLog]=await Promise.all([fetchJson(gameLogSource),fetchJson(teamGameLogSource)]);
  const phase={apiSeasonType,source,stats:reconcileSpears(stats),gameLogSource,gameLog,teamGameLogSource,teamGameLog};
  const logged=reconcileGLeagueLogs(phase,completedThrough);
- phase.stats=reconcileDashboardSegments(phase.stats,logged);
+ phase.stats=reconcileDashboardSegments(normalizeFulksDashboard(phase.stats,logged),logged);
  phase.stats=await reconcileDashboardExposure(phase,logged,loadBox);
  const unresolved = incompleteDashboardPlayers(phase,logged);
  if (unresolved.size) {
