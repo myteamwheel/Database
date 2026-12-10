@@ -46,3 +46,31 @@ export function reconcileDashboardSegments(payload,logged){
  });
  return {...payload,resultSets:[{...table,rowSet:rows},...payload.resultSets.slice(1)],segmentCorrections:corrections};
 }
+
+// The 2026-11-22 final box identifies Capital City's one split appearance as
+// 1643787; the season dashboard may still keep that game under 196700275.
+// https://gleague.nba.com/game/ccg-vs-mne-2052600094
+export function normalizeFulksDashboard(payload, logged) {
+ const { parameters, resultSets } = payload;
+ if (String(parameters?.LeagueID) !== '20' || parameters.Season !== '2026-27' || parameters.SeasonType !== 'Showcase') return payload;
+ const table = resultSets[0], ix = Object.fromEntries(table.headers.map((key, i) => [key, i]));
+ const canonical = 1643787, alias = 196700275, capitalCity = 1612709928;
+ const aliasRows = table.rowSet.filter(row => row[ix.PLAYER_ID] === alias);
+ if (!aliasRows.length || logged.has(alias)) return payload;
+ const knownGames = logged.get(canonical)?.games ?? [];
+ const verifiedGame = knownGames.find(game => game.GAME_ID === '2052600094' && game.TEAM_ID === capitalCity
+   && game.PLAYER_NAME === 'Themus Fulks' && game.MIN === 11 && game.PTS === 2);
+ const [older] = aliasRows;
+ if (!verifiedGame || aliasRows.length !== 1 || older[ix.PLAYER_NAME] !== 'Themus Fulks'
+   || older[ix.TEAM_ID] !== capitalCity || older[ix.GP] !== 1 || Math.abs(older[ix.MIN] - (11 + 28 / 60)) > 0.02
+   || (parameters.MeasureType === 'Base' && older[ix.PTS] !== verifiedGame.PTS)) {
+  throw Error('Cannot verify the split G League identity for Themus Fulks');
+ }
+ const main = table.rowSet.find(row => row[ix.PLAYER_ID] === canonical);
+ if (main && main[ix.PLAYER_NAME] !== 'Themus Fulks') throw Error('Unexpected canonical identity for Themus Fulks');
+ const corrected = older.slice();
+ corrected[ix.PLAYER_ID] = canonical;
+ if (ix.AGE != null) corrected[ix.AGE] = main?.[ix.AGE] ?? null;
+ return {...payload,resultSets:[{...table,rowSet:table.rowSet.map(row=>row===older?corrected:row)},...resultSets.slice(1)],
+  verifiedIdentityCorrection:{sourceId:alias,canonicalId:canonical,gameId:verifiedGame.GAME_ID}};
+}
