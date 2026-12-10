@@ -3,9 +3,10 @@ on:
   schedule:
     - cron: '17,47 * * * *'
       timezone: America/New_York
-  push:
+  workflow_run:
+    workflows: [Rebuild committed browser artifacts]
     branches: [v3-official-data]
-    paths: [.github/workflows/daily-season-refresh.yml]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/v3-official-data'
+    if: github.ref == 'refs/heads/v3-official-data' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     # Browser and system libraries match package-lock.json; no apt mirror dependency.
     container: mcr.microsoft.com/playwright:v1.62.1-noble@sha256:c091b21d9fae78c76e85cd4356431e9b018402f172a214fc7d7a5e9a7e29d8ac
@@ -34,7 +35,7 @@ jobs:
           node-version: '24'
       - name: Check for a new complete game window
         id: window
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'workflow_dispatch'
         run: node scripts/check-postgame-refresh.mjs
       - name: Recover a verified Pages publication
         if: steps.window.outputs.mode == 'pages'
@@ -42,7 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/dispatch-pages.mjs
       - name: Install verification tools and historical evidence
-        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
+        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.mode == 'refresh'
         run: |
           npm ci --no-audit --no-fund
           npx playwright install chromium
@@ -57,10 +58,10 @@ jobs:
           # the daily refresh updates current-season inputs only.
           npm run verify:local-history
       - name: Fetch current sources, rebuild scores and verify the complete release
-        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
+        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.mode == 'refresh'
         run: npm run refresh:daily
       - name: Publish the verified snapshots without overwriting concurrent work
-        if: github.event_name != 'schedule' || steps.window.outputs.mode == 'refresh'
+        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.mode == 'refresh'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
