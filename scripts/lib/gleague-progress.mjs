@@ -10,7 +10,7 @@ export function reconcileGLeagueLogs(phase,cutoff){
   if(Object.values(COUNTS).some(k=>!Number.isSafeInteger(r[k])||r[k]<0))throw Error('Invalid G League game counts');
   const sum=totals.get(r.PLAYER_ID)||{GP:0,games:[],...Object.fromEntries(Object.values(COUNTS).map(k=>[k,0]))};sum.GP++;sum.games.push(r);for(const k of Object.values(COUNTS))sum[k]+=r[k];totals.set(r.PLAYER_ID,sum);points.set(team,(points.get(team)||0)+r.PTS);counts.set(team,(counts.get(team)||0)+1);
  }
- for(const [key,t]of games)if(points.get(key)!==t.PTS||counts.get(key)<5||counts.get(key)>20)throw Error('Incomplete G League final player/team points');
+ for(const [key,t]of games)if(points.get(key)!==t.PTS||counts.get(key)<5||counts.get(key)>20)throw Error('Incomplete G League final player/team points for '+key+': expected '+t.PTS+', player sum '+(points.get(key)??0)+', player rows '+(counts.get(key)??0));
  return totals;
 }
 
