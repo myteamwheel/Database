@@ -1,5 +1,5 @@
 import {combinedPlayerRows} from './lib/traded-player-dashboard.mjs';
-import {dashboardAppearances,reconcileDashboardSegments} from './lib/dashboard-segments.mjs';
+import {dashboardAppearances,normalizeFulksDashboard,reconcileDashboardSegments} from './lib/dashboard-segments.mjs';
 import {reconcileGLeagueLogs} from './lib/gleague-progress.mjs';
 import {fetchJson} from './lib/refresh.mjs';
 import {reconcileSpears} from './lib/gleague-spears.mjs';
@@ -11,7 +11,7 @@ for(const [leagueId,seasonType] of [['00','Regular Season'],['20','Showcase'],['
  const url=new URL(baseUrl);url.searchParams.set('LeagueID',leagueId);url.searchParams.set('SeasonType',seasonType);url.searchParams.set('MeasureType','Advanced');
  const source=await fetchJson(url,{headers:{'User-Agent':'Mozilla/5.0',Referer:'https://stats.gleague.nba.com/',Origin:'https://stats.gleague.nba.com','x-nba-stats-origin':'stats','x-nba-stats-token':'true'}});
  const expected=leagueId==='20'?reconcileGLeagueLogs(gLeague.phases.find(p=>p.apiSeasonType===seasonType),gLeague.completedThrough):nbaAppearances;
- const scoped=reconcileSpears(source);
+ const scoped=normalizeFulksDashboard(reconcileSpears(source),expected);
  const verified=reconcileDashboardSegments(scoped,expected);
  const official=await combinedPlayerRows(scoped,url,async u=>fetchJson(u,{attempts:2}).catch(()=>null),{expectedGames:expected});
  const exact=new Map(official.resultSets[0].rowSet.map(r=>[r[official.resultSets[0].headers.indexOf('PLAYER_ID')],r]));
