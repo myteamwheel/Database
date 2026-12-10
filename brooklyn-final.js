@@ -8,13 +8,10 @@
   const nba = document.querySelector('[data-league="NBA"]');
   if (!current || !nba) return;
 
-  const dayFormat = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
-  });
   const labelFormat = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', month: 'short', day: 'numeric'
   });
-  const scoreboard = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard';
+  const schedule = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/bkn/schedule';
   let latest;
   let lastRequest = -Infinity;
   let inFlight = false;
@@ -36,9 +33,10 @@
     if (!teams.some(side => side.team?.abbreviation === 'BKN') || teams.length !== 2) return;
     const matchup = {};
     for (const side of teams) {
+      const points = side.score?.value;
       if (!['away', 'home'].includes(side.homeAway) || !/^[A-Z]{2,3}$/.test(side.team?.abbreviation)
-        || !/^\d{1,3}$/.test(side.score)) return;
-      matchup[side.homeAway] = side.team.abbreviation + ' ' + side.score;
+        || !Number.isSafeInteger(points) || points < 0) return;
+      matchup[side.homeAway] = side.team.abbreviation + ' ' + points;
     }
     const start = Date.parse(event.date);
     if (matchup.away && matchup.home && Number.isFinite(start)) {
@@ -46,21 +44,13 @@
     }
   }
 
-  function scoreboardDay(time) {
-    const parts = Object.fromEntries(dayFormat.formatToParts(time).map(({type, value}) => [type, value]));
-    return parts.year + parts.month + parts.day;
-  }
-
   async function refresh() {
     render();
     if (!isCurrentNBA() || document.hidden || inFlight || Date.now() - lastRequest < 55_000) return;
     lastRequest = Date.now();
     inFlight = true;
-    const from = scoreboardDay(lastRequest - 7 * 86_400_000);
-    const to = scoreboardDay(lastRequest);
-    const params = new URLSearchParams({ dates: from + '-' + to, limit: '200' });
     try {
-      const response = await fetch(scoreboard + '?' + params, {signal: AbortSignal.timeout(10000)});
+      const response = await fetch(schedule, {signal: AbortSignal.timeout(10000)});
       if (!response.ok) return;
       const payload = await response.json();
       const candidates = (payload.events ?? []).map(result).filter(Boolean);
