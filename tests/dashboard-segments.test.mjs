@@ -30,3 +30,8 @@ assert.deepEqual(fulks,[[1643787,'Themus Fulks',1612709928,'CCG',25,3,26.415+11.
 assert.equal(splitFulks.resultSets[0].rowSet[1][0],196700275);
 assert.throws(()=>normalizeFulksDashboard(splitFulks,new Map()),/Cannot verify/);
 assert.equal(normalizeFulksDashboard(splitFulks,new Map([[196700275,{GP:1}]])),splitFulks);
+
+const roundedAdvanced = structuredClone(splitFulks);
+roundedAdvanced.parameters.MeasureType = 'Advanced';
+roundedAdvanced.resultSets[0].rowSet[1][headers.indexOf('MIN')] = 11.5;
+assert.equal(normalizeFulksDashboard(roundedAdvanced,fulksGames).resultSets[0].rowSet[1][0],1643787);
