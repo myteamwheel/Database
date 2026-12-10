@@ -1,6 +1,7 @@
 import {reconcileDashboardExposure,traditionalBoxUrl,verifyMissingDashboardMinutes} from './lib/gleague-exposure.mjs';
 import {normalizeFulksDashboard,reconcileDashboardSegments} from './lib/dashboard-segments.mjs';
 import {reconcileSpears} from './lib/gleague-spears.mjs';
+import {setTimeout as delay} from 'node:timers/promises';
 import fs from 'node:fs';import {parseGLeagueProgress,reconcileGLeagueLogs,incompleteDashboardPlayers} from './lib/gleague-progress.mjs';
 import {windowedUrl} from './lib/completed-window.mjs';
 import {fetchJson} from './lib/refresh.mjs';
@@ -13,6 +14,20 @@ function loadBox(id) {
  if (!boxes.has(id)) boxes.set(id,fetchJson(traditionalBoxUrl(id),{headers}));
  return boxes.get(id);
 }
+async function fetchReconciledGameLogs(phase) {
+ for (let attempt=1; ; attempt++) {
+  const [gameLog,teamGameLog]=await Promise.all([fetchJson(phase.gameLogSource),fetchJson(phase.teamGameLogSource)]);
+  phase.gameLog=gameLog;
+  phase.teamGameLog=teamGameLog;
+  try {
+   return reconcileGLeagueLogs(phase,completedThrough);
+  } catch (error) {
+   if (attempt===3) throw error;
+   console.warn('G League '+phase.apiSeasonType+' logs disagree; retrying both feeds: '+error.message);
+   await delay(15000*attempt);
+  }
+ }
+}
 for(const apiSeasonType of ['Showcase','Regular Season']){
  const params=new URLSearchParams({College:'',Conference:'',Country:'',DateFrom:'',DateTo:'',Division:'',DraftPick:'',DraftYear:'',GameScope:'',GameSegment:'',Height:'',LastNGames:'0',LeagueID:'20',Location:'',MeasureType:'Base',Month:'0',OpponentTeamID:'0',Outcome:'',PORound:'0',PaceAdjust:'N',PerMode:'Totals',Period:'0',PlayerExperience:'',PlayerPosition:'',PlusMinus:'N',Rank:'N',Season:'2026-27',SeasonSegment:'',SeasonType:apiSeasonType,ShotClockRange:'',StarterBench:'',TeamID:'0',TwoWay:'0',VsConference:'',VsDivision:'',Weight:''});
  const source=windowedUrl('https://stats.gleague.nba.com/stats/leaguedashplayerstats?'+params,completedThrough);
@@ -20,9 +35,8 @@ for(const apiSeasonType of ['Showcase','Regular Season']){
  const stats=await fetchJson(source,{headers});
  const log=new URL(JSON.parse(fs.readFileSync(new URL('./data/live/season-progress.json',import.meta.url))).sourceUrls.gameLog);log.searchParams.set('LeagueID','20');log.searchParams.set('SeasonType',apiSeasonType);
  const gameLogSource=log.href;log.searchParams.set('PlayerOrTeam','T');const teamGameLogSource=log.href;
- const [gameLog,teamGameLog]=await Promise.all([fetchJson(gameLogSource),fetchJson(teamGameLogSource)]);
- const phase={apiSeasonType,source,stats:reconcileSpears(stats),gameLogSource,gameLog,teamGameLogSource,teamGameLog};
- const logged=reconcileGLeagueLogs(phase,completedThrough);
+ const phase={apiSeasonType,source,stats:reconcileSpears(stats),gameLogSource,teamGameLogSource};
+ const logged=await fetchReconciledGameLogs(phase);
  phase.stats=reconcileDashboardSegments(normalizeFulksDashboard(phase.stats,logged),logged);
  phase.stats=await reconcileDashboardExposure(phase,logged,loadBox);
  const unresolved = incompleteDashboardPlayers(phase,logged);
