@@ -84,7 +84,8 @@ const body = escapeNonAscii(
     .replace(/<\/body>[\s\S]*$/, '')
     .replace(/<link rel="stylesheet" href="styles\.css(?:\?[^\"]*)?"\s*\/?>/, '')
     .replace(/<script src="app\.js(?:\?[^\"]*)?"><\/script>/, '')
-    .replace(/<script src="workspace\.js(?:\?[^\"]*)?"><\/script>/, ''),
+    .replace(/<script src="workspace\.js(?:\?[^\"]*)?"><\/script>/, '')
+    .replace(/<script src="brooklyn-final\.js(?:\?[^"]*)?"><\/script>/, ''),
   'html'
 );
 
