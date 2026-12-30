@@ -1,6 +1,6 @@
 // Run during Pages assembly against the same verified snapshot as the main site.
 import fs from 'node:fs';
-import {startLedger,updateFinals,combined,keyFor} from './finals.mjs';
+import {startLedger,updateFinals,combined,keyFor,publishedFeed,assertNoRollback} from './finals.mjs';
 import {combinedGrades} from './combined-grades.mjs';
 import {addWorksheets} from './worksheets.mjs';
 import assert from 'node:assert/strict';
@@ -156,9 +156,10 @@ combinedGrades(output,gl,read('scripts/data/live/current-grade-inputs.json'),
 output.releaseHash=status.dataSha256;
 output.releaseCommit=process.env.GITHUB_SHA;
 if(process.env.GITHUB_ACTIONS==='true'||process.env.NETS_UPDATE_FINALS==='1'){
-  const {changes,errors}=await updateFinals(output);
+  const [previous,{changes,errors}]=await Promise.all([publishedFeed(),updateFinals(output)]);
   console.log('Postgame additions',changes);
   for(const error of errors)console.warn('Team game awaiting verification:',error);
+  assertNoRollback(previous,output);
 }
 console.log('Published Nets coverage:',output.teamCompletedThrough,
   output.appearances[keyFor(output,'LIN',combined)].length,'distinct LIN games');

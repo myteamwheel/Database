@@ -3,10 +3,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {combined,combineTeam,keyFor,updateFinals} from './finals.mjs';
-import {fetchJson} from '../scripts/lib/refresh.mjs';
+import {combined,combineTeam,keyFor,publishedFeed,updateFinals} from './finals.mjs';
 
-const url='https://myteamwheel.github.io/Database/public/nets-data.json';
 const read=path=>JSON.parse(fs.readFileSync(path));
 const flag=key=>process.argv.includes('--'+key);
 const out=(k,v)=>fs.appendFileSync(process.env.GITHUB_OUTPUT,k+'='+v+'\n');
@@ -20,7 +18,7 @@ if (flag('verify')) {
   combineTeam(payload);
   assert.equal(JSON.stringify(payload.rows),old,'The combined view must be reproducible');
 } else {
-  const live=await fetchJson(url+'?check='+Date.now(),{headers:{Accept:'application/json'},attempts:3});
+  const live=await publishedFeed();
   const key=keyFor(live,'LIN',combined);
   if(!live.releaseCommit || !live.appearances?.[key]){
     console.log('Waiting for the first publication with the game ledger.');

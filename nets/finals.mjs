@@ -81,6 +81,21 @@ function emptyRow(base,phase) {
     rotation:{reason:'Awaiting verified league measurements.'},sourceStats:{}};
 }
 export const keyFor=(d,team,phase)=>[team,d.current,phase].join('/');
+export const publishedUrl='https://myteamwheel.github.io/Database/public/nets-data.json';
+export async function publishedFeed(){
+  return fetchJson(publishedUrl+'?check='+Date.now(),{headers:{Accept:'application/json'},attempts:3,timeoutMs:30000});
+}
+// Full builds and team-only updates share the Pages lock. A later build
+// can have an earlier league cutoff if the night is still in progress.
+export function assertNoRollback(previous,next) {
+  if(previous.current!==next.current)return;
+  assert(next.cutoff>=previous.cutoff,'Refusing to replace newer league data');
+  for (const [key,old] of Object.entries(previous.appearances??{})) {
+    if(!key.includes('/'+next.current+'/'))continue;
+    const games=new Set((next.appearances[key]??[]).map(g=>g.id));
+    for(const game of old)assert(games.has(game.id),'Refusing to lose a published final: '+game.id);
+  }
+}
 const currentRows=(d,team,phase)=>d.rows.filter(r=>r.team===team&&r.year===d.current&&r.phase===phase);
 export function combineTeam(d) {
   const grouped=new Map();
@@ -124,7 +139,7 @@ export function startLedger(d,gl,nba) {
       const day=r.GAME_DATE.slice(0,10);
       assert(['W','L'].includes(r.WL) && day<=d.cutoff);
       if(!byGame.has(r.GAME_ID))byGame.set(r.GAME_ID,{id:r.GAME_ID,date:day,players:[]});
-      byGame.get(r.GAME_ID).players.push([r.PLAYER_ID,r.MIN]);
+      byGame.get(r.GAME_ID).players.push([String(r.PLAYER_ID),r.MIN]);
     }
     d.appearances[key]=[...byGame.values()].sort((a,b)=>a.date.localeCompare(b.date));
     d.teamCompletedThrough[key]=d.appearances[key].at(-1)?.date??null;

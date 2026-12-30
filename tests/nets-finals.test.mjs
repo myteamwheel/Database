@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clock,combined,regular,combineTeam,updateFinals,line,applyFinal,finalLines} from '../nets/finals.mjs';
+import {clock,combined,regular,combineTeam,updateFinals,line,applyFinal,finalLines,assertNoRollback} from '../nets/finals.mjs';
 const teams=[1612709921,1612709919],id='2022600033',date='2026-12-27';
 const zero={pts:0,fgm:0,fga:0,fg3m:0,fg3a:0,ftm:0,fta:0,oreb:0,dreb:0,reb:0,ast:0,stl:0,blk:0,tov:0,pf:0,plus_minus:0};
 const stats={...zero,gp:1,pts:2,fgm:1,fga:2,min:48};
@@ -39,6 +39,9 @@ assert.equal(all[0].line.pts,2.5);
 assert.equal(all[0].teamTotals.fg3m/all[0].teamTotals.fg3a,0.5);
 assert.equal(d.teamCompletedThrough['LIN/2026-27/'+combined],date);
 const previous=structuredClone(d);
+assertNoRollback(previous,d);
+assert.throws(()=>assertNoRollback(previous,{...d,cutoff:'2026-12-17'}),/newer league data/);
+assert.throws(()=>assertNoRollback(previous,{...d,appearances:{}}),/lose a published final/);
 assert.deepEqual(await updateFinals(d,options),{changes:[],errors:[]});
 assert.equal(applyFinal(d,'LIN',regular,game,box),false);
 combineTeam(d);
