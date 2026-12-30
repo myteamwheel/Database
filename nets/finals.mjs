@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {fetchJson} from '../scripts/lib/refresh.mjs';
 import {apiDate,easternDate} from '../scripts/lib/completed-window.mjs';
 import {traditionalBoxUrl} from '../scripts/lib/gleague-exposure.mjs';
+import {calendarGames,confirmedBox,liveBoxUrl} from './live-box.mjs';
 
 export const combined = 'Combined (Tip-Off + Regular Season)';
 export const regular = 'Regular Season';
@@ -83,7 +84,7 @@ function emptyRow(base,phase) {
 export const keyFor=(d,team,phase)=>[team,d.current,phase].join('/');
 export const publishedUrl='https://myteamwheel.github.io/Database/public/nets-data.json';
 export async function publishedFeed(){
-  return fetchJson(publishedUrl+'?check='+Date.now(),{headers:{Accept:'application/json'},attempts:3,timeoutMs:30000});
+  return fetchJson(publishedUrl+'?check='+Date.now(),{headers:{Accept:'application/json'},attempts:2,timeoutMs:65000});
 }
 // Full builds and team-only updates share the Pages lock. A later build
 // can have an earlier league cutoff if the night is still in progress.
@@ -185,17 +186,43 @@ export function pendingGames(d,team,phase,log,day) {
   }
   return finals.sort((a,b)=>a.GAME_DATE.localeCompare(b.GAME_DATE));
 }
-export async function updateFinals(d,{day=easternDate(),get=url=>fetchJson(url,{attempts:2,timeoutMs:14000})}={}) {
+const request=url=>fetchJson(url,{attempts:2,timeoutMs:17000,
+  ...(url.startsWith('https://cdn')?{headers:{'User-Agent':'Mozilla/5.0',Accept:'application/json'}}:{})});
+export async function updateFinals(d,{day=easternDate(),get=request,calendar=get===request}={}) {
   const changes=[],errors=[];
   for(const [team,phase] of [['LIN','Showcase'],['LIN',regular],['BKN',regular]]) {
     if(day<=d.cutoff || (phase==='Showcase' && d.appearances[keyFor(d,team,phase)].length===14))continue;
     try {
       const from=new Date(Date.parse(d.cutoff+'T12:00:00Z')+86400000).toISOString().slice(0,10);
       const params=new URLSearchParams({Counter:'0',DateFrom:apiDate(from),DateTo:apiDate(day),Direction:'ASC',LeagueID:team==='LIN'?'20':'00',PlayerOrTeam:'T',Season:d.current,SeasonType:phase,Sorter:'DATE'});
-      const log=await get('https://stats.gleague.nba.com/stats/leaguegamelog?'+params);
-      for(const game of pendingGames(d,team,phase,log,day)) {
-        const box=await get(traditionalBoxUrl(game.GAME_ID));
-        if(applyFinal(d,team,phase,game,box))changes.push(game.GAME_ID);
+      const [log,schedule]=await Promise.allSettled([
+        get('https://stats.gleague.nba.com/stats/leaguegamelog?'+params),
+        calendar?calendarGames(d,team,clubs[team],phase,day,get):Promise.resolve(null)
+      ]);
+      if(log.status==='rejected'&&!schedule.value)throw log.reason;
+      const finals=log.value?pendingGames(d,team,phase,log.value,day):[];
+      const listed=new Map((schedule.value??[]).map(g=>[g.gameId,g]));
+      const byId=new Map(finals.map(g=>[g.GAME_ID,g]));
+      const ids=[...new Set([...listed.keys(),...byId.keys()])];
+      const when=id=>byId.get(id)?.GAME_DATE??listed.get(id).gameDateEst;
+      for(const id of ids.sort((a,b)=>when(a).localeCompare(when(b)))) {
+        const record=byId.get(id);
+        let game=record,box;
+        if(record){
+          try { box=await get(traditionalBoxUrl(id));finalLines(team,record,box); }
+          catch(e){ if(!listed.has(id))throw e;box=null; }
+        }
+        if(!box){
+          const {game:live}=await get(liveBoxUrl(team,id));
+          const verified=confirmedBox(listed.get(id),live,clubs[team]);
+          if(!verified){
+            assert(!record,'Conflicting final status '+id);
+            continue;
+          }
+          box=verified.box;
+          game=record??verified.game;
+        }
+        if(applyFinal(d,team,phase,game,box))changes.push(id);
       }
     } catch (e) {
       errors.push(team+' '+phase+': '+e.message);

@@ -54,3 +54,37 @@ const duplicate=structuredClone(d);
 duplicate.appearances['LIN/2026-27/Regular Season'][0].id='2052600001';
 assert.throws(()=>combineTeam(duplicate),/both competitions/);
 console.log('Nets: Tip-Off and regular finals combined once, invalid games rejected, reruns idempotent.');
+
+// A final LiveData box is available before LeagueGameLog moves past halftime.
+const actual=structuredClone(d);
+actual.rows=actual.rows.filter(r=>r.phase==='Showcase');
+actual.appearances['LIN/2026-27/Regular Season']=[];
+actual.teamCompletedThrough['LIN/2026-27/Regular Season']=null;
+combineTeam(actual);
+const fixture={gameId:id,gameDateEst:date+'T00:00:00Z',awayTeam:{teamId:teams[0]},homeTeam:{teamId:teams[1]}};
+const basic={points:3,fieldGoalsMade:1,fieldGoalsAttempted:2,threePointersMade:1,threePointersAttempted:2,
+  freeThrowsMade:0,freeThrowsAttempted:0,assists:0,reboundsOffensive:0,reboundsDefensive:0,reboundsTotal:0,blocks:0,
+  steals:0,turnovers:0,foulsPersonal:0,plusMinusPoints:2,minutes:'PT48M00.00S'};
+const side=(i,points)=>({teamId:teams[i],teamTricode:i?'WES':'LIN',score:points,
+  periods:[{score:4},{score:3},{score:3},{score:points-10}],
+  statistics:{...basic,points,fieldGoalsMade:5,fieldGoalsAttempted:10,threePointersMade:5,threePointersAttempted:10,
+    reboundsPersonal:0,reboundsTotal:4,minutes:'PT240M00.00S'},
+  players:players.map(p=>({personId:p.PLAYER_ID+i*10,name:p.PLAYER_NAME,played:'1',statistics:basic}))});
+const live={gameId:id,gameEt:date+'T19:00:00',gameCode:'20261227/LINWES',gameStatus:2,gameStatusText:'Q4',period:4,
+  awayTeam:side(0,15),homeTeam:side(1,13)};
+const opts={calendar:true,day:date,get:async url=>{
+  if(url.includes('leaguegamelog'))throw Error('League log temporarily unavailable');
+  if(url.includes('boxscore_'))return {game:live};
+  const isG=url.includes('cdn-gleague');
+  return {leagueSchedule:{leagueId:isG?'20':'00',seasonYear:actual.current,gameDates:[{games:isG?[fixture]:[]}]}};
+}};
+assert.deepEqual(await updateFinals(actual,opts),{changes:[],errors:[]});
+live.gameStatus=3;live.gameStatusText='Final';live.awayTeam.periods[0].score=3;
+const captured=JSON.stringify(actual);
+assert.equal((await updateFinals(actual,opts)).errors.length,1);
+assert.equal(JSON.stringify(actual),captured);
+live.awayTeam.periods[0].score=4;
+assert.deepEqual(await updateFinals(actual,opts),{changes:[id],errors:[]});
+assert.equal(actual.rows.find(r=>r.phase===combined).line.gp,2);
+assert.deepEqual(await updateFinals(actual,opts),{changes:[],errors:[]});
+console.log('League LiveData fallback: incomplete and inconsistent games excluded. Final counted once.');

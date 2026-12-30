@@ -1,5 +1,12 @@
 name: Nets final box scores
 on:
+  push:
+    branches: [v3-official-data]
+    paths:
+      - '.github/workflows/nets-postgame.yml'
+      - 'nets/finals.mjs'
+      - 'nets/live-box.mjs'
+      - 'nets/postgame.mjs'
   schedule:
     - cron: '7,22,37,52 * * * *'
       timezone: America/New_York
