@@ -75,7 +75,7 @@ export function line(t) {
   return {gp:t.gp,min:t.min,mpg:t.min/t.gp,...Object.fromEntries(
     ['pts','reb','ast','stl','blk','tov','fg3m'].map(k=>[k,t[k]/t.gp]))};
 }
-function emptyRow(base,phase) {
+export function emptyRow(base,phase) {
   const {id,name,team,year,position,listed,height,age,availability=[],news=[],transactions=[],forecast}=base;
   return {id,name,team,year,phase,position:position||'—',listed:!!listed,height,age,availability,news,transactions,forecast,
     line:null,seasonGp:0,scores:{grade:null,rate:null,magnitude:null,components:{},custom:{}},

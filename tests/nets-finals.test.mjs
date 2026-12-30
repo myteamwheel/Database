@@ -88,3 +88,28 @@ assert.deepEqual(await updateFinals(actual,opts),{changes:[id],errors:[]});
 assert.equal(actual.rows.find(r=>r.phase===combined).line.gp,2);
 assert.deepEqual(await updateFinals(actual,opts),{changes:[],errors:[]});
 console.log('League LiveData fallback: incomplete and inconsistent games excluded. Final counted once.');
+
+// The league calls Tip-Off 'Showcase'. Only December's Orlando games
+// belong to the Showcase selector, and they count once in each union.
+import {views,publishViews,restore} from '../nets/competitions.mjs';
+const sample=structuredClone(previous);
+const rs=sample.rows.filter(r=>r.phase===regular);
+const eventBoxes=new Map();
+for(const r of rs){
+  eventBoxes.set(r.id,stats);
+  const merged={};
+  for(const k of Object.keys(stats))merged[k]=stats[k]+r.teamTotals[k];
+  r.teamTotals=merged;r.line=line(merged);
+}
+sample.appearances['LIN/2026-27/Regular Season'].unshift({id:'2022600013',date:'2026-12-20',players:rs.map(r=>[r.id,48])});
+combineTeam(sample);
+publishViews(sample,null,eventBoxes);
+assert.deepEqual([...new Set(sample.rows.map(r=>r.phase))],views);
+assert.deepEqual(views.map(p=>sample.competitionGames['LIN/2026-27/'+p].length),[1,1,1,2,3]);
+assert.deepEqual(views.map(p=>sample.rows.find(r=>r.phase===p).teamTotals.pts),[2,2,3,5,7]);
+const snapshot=JSON.stringify(sample.rows);
+const held=restore(sample);
+combineTeam(sample);
+publishViews(sample,held);
+assert.equal(JSON.stringify(sample.rows),snapshot);
+console.log('Competition slices and unions reproduce without duplicate appearances.');
