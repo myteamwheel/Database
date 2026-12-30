@@ -1,3 +1,4 @@
+import './nets-finals.test.mjs';
 import assert from 'node:assert/strict';
 import {canonicalStatistic} from '../nets/serialized-statistic.mjs';
 

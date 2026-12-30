@@ -1,5 +1,7 @@
 // Run during Pages assembly against the same verified snapshot as the main site.
 import fs from 'node:fs';
+import {startLedger,updateFinals,combined,keyFor,publishedFeed,assertNoRollback} from './finals.mjs';
+import {combinedGrades} from './combined-grades.mjs';
 import {addWorksheets} from './worksheets.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -147,8 +149,22 @@ for(const [key,v] of Object.entries(data.fieldCatalog)){
 const output={fieldNames,old,current,cutoff,published:status.publishedAt,retained:data.dailyRefresh.retainedSources.map(r=>r.source),
   phase:data.gLeagueRotationMeta.phase,methods:data.gradeModel.dependencyTree,metrics,coefficients:model.coefficients,replayDate:last.day,
   forecastDate:data.savedForecastReview.publishedAt, rows};
+const nba=read('scripts/data/live/season-progress.json');
+startLedger(output,gl,nba);
+combinedGrades(output,gl,read('scripts/data/live/current-grade-inputs.json'),
+  read('scripts/data/live/current-specialist-inputs.json'),data.leagues.GLEAGUE);
+output.releaseHash=status.dataSha256;
+output.releaseCommit=process.env.GITHUB_SHA;
+if(process.env.GITHUB_ACTIONS==='true'||process.env.NETS_UPDATE_FINALS==='1'){
+  const [previous,{changes,errors}]=await Promise.all([publishedFeed(),updateFinals(output)]);
+  console.log('Postgame additions',changes);
+  for(const error of errors)console.warn('Team game awaiting verification:',error);
+  assertNoRollback(previous,output);
+}
+console.log('Published Nets coverage:',output.teamCompletedThrough,
+  output.appearances[keyFor(output,'LIN',combined)].length,'distinct LIN games');
 fs.writeFileSync(process.argv[2]||'public/nets-data.json',JSON.stringify(output));
-for(const key of new Set(rows.map(r=>[r.year,r.team,r.phase].join('/')))){
-  const cohort=rows.filter(r=>[r.year,r.team,r.phase].join('/')===key);
+for(const key of new Set(output.rows.map(r=>[r.year,r.team,r.phase].join('/')))){
+  const cohort=output.rows.filter(r=>[r.year,r.team,r.phase].join('/')===key);
   console.log(key,cohort.length,'players,',cohort.filter(r=>r.line).length,'with team appearances');
 }

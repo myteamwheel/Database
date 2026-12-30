@@ -1,0 +1,89 @@
+name: Nets final box scores
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+      timezone: America/New_York
+  workflow_run:
+    workflows: [Deploy to GitHub Pages]
+    branches: [v3-official-data]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nets-finals
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/v3-official-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      changed: ${{ steps.probe.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            nets
+            scripts/lib
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - id: probe
+        run: node nets/postgame.mjs --probe
+  publish:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            nets
+            scripts/lib
+            tests
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Recheck the live release after acquiring the Pages lock
+        id: refresh
+        run: |
+          node tests/nets-finals.test.mjs
+          node nets/postgame.mjs
+      - uses: actions/checkout@v7
+        if: steps.refresh.outputs.changed == 'true'
+        with:
+          ref: ${{ steps.refresh.outputs.base }}
+          path: released
+          persist-credentials: false
+      - name: Reuse only the previously published site and validated models
+        if: steps.refresh.outputs.changed == 'true'
+        run: |
+          mkdir -p _site/public
+          cp released/*.html released/*.js released/*.css _site/
+          cp -R released/public/. _site/public/
+          node nets/postgame.mjs --verify
+          cp nets-update.json _site/public/nets-data.json
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+        if: steps.refresh.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v5.0.0
+        if: steps.refresh.outputs.changed == 'true'
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5.0.1
+        id: release
+        if: steps.refresh.outputs.changed == 'true'
