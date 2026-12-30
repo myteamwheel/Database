@@ -23,7 +23,7 @@ export async function verifyMissingDashboardMinutes(phase, logged, playerIds, lo
       const team = records(box.resultSets?.find(t => t.name === 'TeamStats'))
         .find(t => t.TEAM_ID === entry.TEAM_ID && t.GAME_ID === gameId);
       const matches = records(box.resultSets?.find(t => t.name === 'PlayerStats')).filter(p => p.PLAYER_ID === playerId);
-      const line = matches[0], time = /^(\d+):([0-5]\d)$/.exec(line?.MIN ?? '');
+      const line = matches[0], time = /^(\d+):([0-5]\d|60)$/.exec(line?.MIN ?? '');
       const teamPoints = teamLog.get(gameId+':'+entry.TEAM_ID)?.PTS;
       if (box.parameters?.GameID === gameId && team?.PTS === teamPoints && !matches.length && entry.MIN === 0 && entry.PTS === 0) {
         const alternate = (await loadBoxV3(gameId)).boxScoreTraditional;
@@ -87,7 +87,7 @@ export async function reconcileDashboardExposure(phase, logged, loadBox) {
         dnps.push(id);
         continue;
       }
-      const time = /^(\d+):([0-5]\d)$/.exec(line?.MIN ?? '');
+      const time = /^(\d+):([0-5]\d|60)$/.exec(line?.MIN ?? '');
       if (!entry || !time || line.COMMENT || countingFields.some(k => !Number.isFinite(entry[k]) || line[k === 'TOV' ? 'TO' : k] !== entry[k])) {
         throw Error('Player log and individual box disagree for ' + playerId + ' in ' + id);
       }

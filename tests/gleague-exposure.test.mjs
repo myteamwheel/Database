@@ -68,3 +68,8 @@ await assert.rejects(reconcileDashboardExposure(multiPhase,multiLog,id=>{
   if(id==='C')b.resultSets[1].rowSet[0][b.resultSets[1].headers.indexOf('TEAM_ID')]=1;
   return b;
 }),/identity/);
+
+// Aaron Scott, Dec 27 at Westchester. NBA rounds the seconds up to 60.
+const overflow = await reconcileDashboardExposure(phase,log,id=>id==='A'?box(id,'18:60',''):load(id));
+assert.equal(overflow.exposureCorrections[0].seconds,19*60);
+await assert.rejects(reconcileDashboardExposure(phase,log,id=>id==='A'?box(id,'18:61',''):load(id)),/disagree/);
