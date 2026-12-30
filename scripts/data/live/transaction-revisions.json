@@ -58,5 +58,29 @@
     "afterSha256": "ed05aea677dc068b57a2d5733f37777a64b5bb4600584fdcbbe81710f987c7a3",
     "reviewedOn": "2026-11-19",
     "reason": "Official feed revised Gabe Madsen to Gabriel Madsen in the description and slug. Player ID 1643019, team, date, action and all other fields are identical."
+  },
+  {
+    "beforeSha256": "ba502c860fc7d36f6bdef55c96e9e7c17dfc9899a16b3b576cdbd88445e8e96b",
+    "afterSha256": "37fd3f2ede8c5ecd0b25ca22c672ec6e9a999eb34cb1a21d85dd7c71a6e1c5d5",
+    "reviewedOn": "2026-12-29",
+    "reason": "The NBA moved the Chicago waiver of Orlando Robinson from November 24 to November 23. Same event identifier Waive 1158788 and all other fields unchanged."
+  },
+  {
+    "beforeSha256": "e14d9bd0e88f310cd92870711b07b432d015c22cb77317a00fa466ea9613bb5b",
+    "afterSha256": "b855816f115e25ed3a574cd90c3167a061314585689e2e88df239c7d5b5f2123",
+    "reviewedOn": "2026-12-29",
+    "reason": "The NBA replaced the October 12 Dallas waiver of Darin Green Jr. (1642432, Waive 1155104) with Darin Green (1642544, Waive 1160169). Same team, action and day. Only this official transaction is replaced. Player identities are kept separate."
+  },
+  {
+    "beforeSha256": "b81c7fdaa56c43aaf1b51a614253d33a8a7f86331615082702d84971a8e7ceae",
+    "afterSha256": "5f9ff0fe7fbed369db9a306fd59042de4dbdf239e8433587f65dd42b37006f18",
+    "reviewedOn": "2026-12-29",
+    "reason": "The NBA removed the Jr. suffix in the description and slug of the Igor Milicic waiver. Event identifier, player ID 1642945, team, date and all other fields are unchanged."
+  },
+  {
+    "beforeSha256": "a3a0cfa6035de08e84dd4f55942660bc3e81f7079fa0aaaa0b0bdd4b8862c8e5",
+    "afterSha256": "115e50a15c995b500c729522cf77f60cc9c7e695edc8fa9f9f6749d79a32a005",
+    "reviewedOn": "2026-12-29",
+    "reason": "The NBA removed the Jr. suffix in the description and slug of the Igor Milicic waiver. Event identifier, player ID 1642945, team, date and all other fields are unchanged."
   }
 ]
