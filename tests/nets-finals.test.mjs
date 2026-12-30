@@ -105,6 +105,7 @@ sample.appearances['LIN/2026-27/Regular Season'].unshift({id:'2022600013',date:'
 combineTeam(sample);
 publishViews(sample,null,eventBoxes);
 assert.deepEqual([...new Set(sample.rows.map(r=>r.phase))],views);
+assert(!views.includes(regular)&&!views.includes('Showcase'),'A raw API label would trigger a second postgame import');
 assert.deepEqual(views.map(p=>sample.competitionGames['LIN/2026-27/'+p].length),[1,1,1,2,3]);
 assert.deepEqual(views.map(p=>sample.rows.find(r=>r.phase===p).teamTotals.pts),[2,2,3,5,7]);
 const snapshot=JSON.stringify(sample.rows);

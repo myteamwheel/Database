@@ -28,8 +28,8 @@ if (flag('verify')) {
   assert(JSON.stringify(payload.rows)===old,'Competition views must be reproducible');
 } else {
   const live=await publishedFeed();
+  const migrate=live.current==='2026-27'&&!live.competitionGames?.[keyFor(live,'LIN','Regular Season only')];
   const saved=restore(live);
-  const migrate=live.current==='2026-27'&&!saved;
   const key=keyFor(live,'LIN',combined);
   if(!live.releaseCommit || !live.appearances?.[key]){
     console.log('Waiting for the first publication with the game ledger.');

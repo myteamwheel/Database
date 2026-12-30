@@ -9,7 +9,9 @@ import {combineHalves} from '../scripts/lib/combine.mjs';
 // The statistics API's SeasonType=Showcase is the Tip-Off Tournament.
 // Orlando is a subset of SeasonType=Regular Season, Dec 19–22 in 2026.
 // https://gleague.nba.com/wintershowcase
-export const views=['Tip-Off Tournament','Winter Showcase',regular,'Regular Season + Showcase','All Games'];
+// The downstream site independently appends boxes to raw API phase
+// names. Keep already-verified slices distinct from BOTH raw names.
+export const views=['Tip-Off Tournament','Winter Showcase','Regular Season only','Regular Season + Showcase','All Games'];
 const [tip,winter,other,inclusive,all]=views;
 const sources=[['Showcase',tip],[regular,inclusive],[combined,all]];
 const event=g=>g.date>='2026-12-19'&&g.date<='2026-12-22';
@@ -21,6 +23,9 @@ const fields='PTS FGM FGA FG3M FG3A FTM FTA OREB DREB REB AST STL BLK TOV PF PLU
 // existing official game importer. Do not let it count overlapping rows.
 export function restore(d){
   if(!d.competitionGames)return null;
+  if(d.competitionGames[key(d,regular)]){
+    for(const r of d.rows)if(scope(d,r)&&r.phase===regular)r.phase=other;
+  }
   const saved=d.rows.filter(r=>scope(d,r)&&[winter,other].includes(r.phase));
   const names=new Map(sources.map(([from,to])=>[to,from]));
   d.rows=d.rows.filter(r=>!scope(d,r)||names.has(r.phase));
