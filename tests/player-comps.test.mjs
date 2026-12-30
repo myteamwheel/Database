@@ -310,3 +310,20 @@ for (const sets of Object.values(lin.seasons)) {
     }
   }
 }
+
+// A debut in the regular season belongs to the live G League collection,
+// even when the player has no 2025-26 card and no Tip-Off appearances.
+for (const phase of ['Showcase', 'Regular Season']) {
+  const sets = data.analysis.playerCompsCurrent['GLEAGUE:' + phase] ?? {};
+  const expected = data.leagues.GLEAGUE.filter(p => {
+    const measured = p.gLeagueSeasonActual?.phases?.[phase];
+    return measured?.gp >= 3 && measured.totals.min >= 100;
+  });
+  assert.deepEqual(Object.keys(sets).sort(), expected.map(p=>String(p.playerId)).sort(), phase);
+  for (const p of expected) {
+    const card = sets[String(p.playerId)];
+    assert.equal(card.targetSeasonType,phase);
+    assert.equal(card.targetGames,p.gLeagueSeasonActual.phases[phase].gp);
+    if (!p.appeared) assert.equal(data.analysis.playerComps.GLEAGUE[String(p.playerId)],undefined);
+  }
+}

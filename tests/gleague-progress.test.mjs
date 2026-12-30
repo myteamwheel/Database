@@ -19,7 +19,14 @@ const columns=['PTS','OREB','DREB','REB','AST','STL','BLK','TOV','FGM','FGA','FG
 const oldCounts=[6,0,1,1,0,0,0,0,3,3,0,0,0,0],newCounts=[8,0,2,2,0,0,0,0,4,4,0,0,0,0];
 const collect=(headers,rowSet)=>({parameters:phase.stats.parameters,resultSets:[{headers,rowSet}]});
 const teamRows=[],gameRows=[],dashboardRows=[];
+// Only the synthetic phase belongs in this November window. Keep the
+// unmodified multi-phase snapshot check above, including every real final.
 lagSnapshot.completedThrough='2026-11-16';
+const regular = lagSnapshot.phases.find(p=>p.apiSeasonType==='Regular Season');
+regular.stats = {parameters:{...regular.stats.parameters,DateTo:'11/16/2026'},
+  resultSets:[{headers:[...t.headers],rowSet:[]}]};
+delete regular.gameLog; delete regular.teamGameLog; delete regular.verifiedBoxMinutes;
+phase.stats.parameters = {...phase.stats.parameters,DateTo:'11/16/2026'};
 for(const [team,wl] of [[1,'W'],[2,'L']]){
  for(const [game,date,counts] of [['2052600001','2026-11-15',oldCounts],['2052600002','2026-11-16',newCounts]]){
   teamRows.push([team,game,date,wl,counts[0]*5,240]);
@@ -33,6 +40,7 @@ phase.teamGameLog=collect(['TEAM_ID','GAME_ID','GAME_DATE','WL','PTS','MIN'],tea
 phase.gameLog=collect(['PLAYER_ID','TEAM_ID','GAME_ID','GAME_DATE','WL','MIN',...columns],gameRows);
 // The dashboard also has a stale shot attempt count for a returning player.
 dashboardRows[0][3+columns.indexOf('FGA')]=4;
+assert.throws(()=>parseGLeagueProgress({...lagSnapshot,completedThrough:'2026-11-15'}),/final team game/);
 const repaired=parseGLeagueProgress(lagSnapshot).phases.Showcase;
 assert.equal(repaired.players[11].gp,2);
 assert.equal(repaired.players[11].totals.pts,14);

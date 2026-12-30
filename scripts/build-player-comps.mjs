@@ -1423,30 +1423,44 @@ const targetedPlayerCatalog = [];
   }
 }
 
-// Product contract: every player who actually appeared in the current source season must receive
-// one to three DISTINCT same-league historical player comps. Fail the build rather than silently
-// shipping a broken comparison card for an edge-case player.
-for (const lg of ['NBA', 'GLEAGUE']) {
-  const expectedIds = (data.leagues?.[lg] || [])
-    .filter((p) => (p.appeared && Number(p.minutes) > 0) || (!p.appeared && !!measuredCurrentTarget(p)))
-    .map((p) => String(p.playerId));
-  const unexpected = Object.keys(result[lg]).filter((id) => !expectedIds.includes(id));
-  const missing = expectedIds.filter((id) => !result[lg][id]);
-  const short = Object.entries(result[lg]).filter(([, set]) => {
+// Validate the same collections that the UI reads. An NBA debut can occupy
+// the primary card. Current G League comparisons always live under a phase.
+function verifyComparisonGroup(lg, group, sets, expectedIds) {
+  const unexpected = Object.keys(sets).filter((id) => !expectedIds.includes(id));
+  const missing = expectedIds.filter((id) => !sets[id]);
+  const short = Object.entries(sets).filter(([, set]) => {
     const count = (set.top3 || []).length;
     return count < 1 || count > 3 || new Set((set.top3 || []).map((x) => String(x.playerId))).size !== count;
   });
-  const wrongLeague = Object.entries(result[lg]).filter(([, set]) =>
+  const wrongLeague = Object.entries(sets).filter(([, set]) =>
     (set.top3 || []).some((x) => x.league !== lg));
-  const badBlend = Object.entries(result[lg]).filter(([, set]) =>
+  const badBlend = Object.entries(sets).filter(([, set]) =>
     (set.blend || []).length < 1 || (set.blend || []).length > 3
     || set.blend.reduce((a, x) => a + Number(x.share || 0), 0) !== 100
     || !fin(set.blendConfidence));
   if (missing.length || unexpected.length || short.length || wrongLeague.length || badBlend.length) {
-    throw new Error(`player comps contract failed for ${lg}: missing=${missing.length}, unexpected=${unexpected.length}, short/duplicate=${short.length}, wrongLeague=${wrongLeague.length}, badBlend=${badBlend.length}`);
+    throw new Error(`player comps contract failed for ${group}: missing=${missing.length}, unexpected=${unexpected.length}, short/duplicate=${short.length}, wrongLeague=${wrongLeague.length}, badBlend=${badBlend.length}`);
   }
 }
 
+
+for (const lg of ['NBA', 'GLEAGUE']) {
+  const players = data.leagues[lg];
+  const historical = p => p.appeared && Number(p.minutes) > 0;
+  const ids = list => list.map(p => String(p.playerId));
+  verifyComparisonGroup(lg, lg, result[lg], ids(players.filter(p =>
+    historical(p) || (lg === 'NBA' && !p.appeared && measuredCurrentTarget(p)))));
+  for (const phase of lg === 'NBA' ? ['Regular Season'] : ['Showcase', 'Regular Season']) {
+    const key = lg + ':' + phase;
+    const eligible = players.filter(p =>
+      (lg === 'GLEAGUE' || historical(p)) && measuredCurrentTarget(p, phase));
+    const cards = currentResults[key] ?? {};
+    verifyComparisonGroup(lg, key, cards, ids(eligible));
+    for (const set of Object.values(cards)) {
+      if (set.targetSeasonType !== phase) throw new Error('Wrong comparison phase: ' + key);
+    }
+  }
+}
 
 // Cross-league contract: every played G League target gets a distinct NBA-only blend with honest
 // translation provenance. Self-comps are prohibited even when the player has NBA history.

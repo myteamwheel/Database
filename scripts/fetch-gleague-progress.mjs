@@ -28,7 +28,7 @@ async function fetchReconciledGameLogs(phase) {
   }
  }
 }
-for(const apiSeasonType of ['Showcase','Regular Season']){
+async function fetchPhase(apiSeasonType) {
  const params=new URLSearchParams({College:'',Conference:'',Country:'',DateFrom:'',DateTo:'',Division:'',DraftPick:'',DraftYear:'',GameScope:'',GameSegment:'',Height:'',LastNGames:'0',LeagueID:'20',Location:'',MeasureType:'Base',Month:'0',OpponentTeamID:'0',Outcome:'',PORound:'0',PaceAdjust:'N',PerMode:'Totals',Period:'0',PlayerExperience:'',PlayerPosition:'',PlusMinus:'N',Rank:'N',Season:'2026-27',SeasonSegment:'',SeasonType:apiSeasonType,ShotClockRange:'',StarterBench:'',TeamID:'0',TwoWay:'0',VsConference:'',VsDivision:'',Weight:''});
  const source=windowedUrl('https://stats.gleague.nba.com/stats/leaguedashplayerstats?'+params,completedThrough);
  // Retry transient endpoint failures just like the player and team game logs.
@@ -48,7 +48,22 @@ for(const apiSeasonType of ['Showcase','Regular Season']){
   const player = table.headers.indexOf('PLAYER_ID'), game = table.headers.indexOf('GAME_ID');
   table.rowSet = table.rowSet.filter(row=>!removed.has(row[player]+':'+row[game]));
  }
- phases.push(phase);
+ return phase;
+}
+// Dashboard rows and game logs can roll forward at different times. Retrying
+// only the logs reuses the stale player list or a stale box from the first try.
+for (const type of ['Showcase','Regular Season']) {
+ for (let attempt = 1; ; attempt++) {
+  try {
+   phases.push(await fetchPhase(type));
+   break;
+  } catch (error) {
+   if (attempt >= 3 || !/Split dashboard|absent from the final game logs|DNP evidence|dashboard exceeds|team result disagree|missing G League dashboard minutes/i.test(error.message)) throw error;
+   console.warn('Retrying all ' + type + ' sources after mismatch: ' + error.message);
+   boxes.clear();
+   await delay(15000 * attempt);
+  }
+ }
 }
 const snapshot={version:1,season:'2026-27',fetchedAt:new Date().toISOString(),completedThrough,phases},checked=parseGLeagueProgress(snapshot);
 const file=new URL('./data/live/gleague-progress.json',import.meta.url),tmp=new URL('./data/live/gleague-progress.json.tmp-'+process.pid,import.meta.url);
